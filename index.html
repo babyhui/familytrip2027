@@ -1,0 +1,1023 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 春節金門行｜機票＋交通整理</title>
+<style>
+  :root{
+    --bg:#ffffff; --card:#fff; --ink:#151515; --muted:#5a5a5a; --line:#151515; --soft:#e6e6e6;
+    --mint:#4fbf8b; --yellow:#ffe14d; --sky:#a9dcf0; --orange:#f6a764; --pink:#ff8fa3; --cream:#fffbea;
+    --uni:#1f7a4f; --uni-bg:#d9f3e6; --mda:#1d5fa8; --mda-bg:#cfeaf7;
+    --red:#e0442f; --red-bg:#ffe8e3; --ok:#1f7a4f; --ok-bg:#d9f3e6; --q:#7a5200; --q-bg:#ffe98a;
+    --pick:#fff3a6; --accent:#1d5fa8;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.75;
+    font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+  main{max-width:1200px;margin:0 auto;padding:28px 28px 80px}
+  h1{font-size:1.7rem;margin:0}
+  .sub{color:var(--muted);margin:2px 0 18px}
+  h2{font-size:1.35rem;margin:44px 0 12px;scroll-margin-top:70px}
+  h3{font-size:1.08rem;margin:18px 0 6px}
+  p{margin:6px 0}
+  a{color:var(--accent)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:12px 0}
+  .muted{color:var(--muted)} .small{font-size:.88rem}
+
+  /* 目錄 */
+  nav{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;margin:0 -4px;
+      display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+  nav{flex-direction:column;align-items:stretch}
+  .tabs{display:flex;gap:6px}
+  .tab{flex:1;font:inherit;font-weight:800;font-size:1rem;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer}
+  .tab.on{background:var(--mda);color:var(--card);border-color:var(--mda)}
+  .links{display:flex;gap:8px;flex-wrap:wrap}
+  .links[hidden],.tabpane[hidden]{display:none}
+  nav a{text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);
+        border-radius:999px;padding:4px 14px;font-size:.92rem}
+
+  /* 標籤 */
+  .ok,.q,.no{display:inline-block;font-size:.78rem;font-weight:700;border-radius:6px;padding:0 7px;margin-right:4px;vertical-align:1px;white-space:nowrap}
+  .ok{background:var(--ok-bg);color:var(--ok)} .q{background:var(--q-bg);color:var(--q)} .no{background:var(--red-bg);color:var(--red)}
+
+  /* 時間軸 */
+  .timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+  .tl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .tl .d{font-size:1.3rem;font-weight:800;line-height:1.3}
+  .tl .t{font-size:1.05rem;font-weight:700}
+  .tl.hot{border:2px solid var(--red)} .tl.hot .d{color:var(--red)}
+  .tl .w{color:var(--muted);font-size:.9rem}
+
+  .days{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+  .day{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center;line-height:1.4}
+  .day b{display:block;font-size:1.1rem} .day span{color:var(--muted);font-size:.88rem}
+  .day.go{border-top:5px solid var(--mda)} .day.back{border-top:5px solid var(--uni)}
+
+  /* 清單 */
+  .check{list-style:none;padding:0;margin:4px 0}
+  .check li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line)}
+  .check li:last-child{border-bottom:none}
+  .check input{width:20px;height:20px;margin-top:5px;flex:none;accent-color:var(--uni)}
+  .check label{flex:1;cursor:pointer}
+  .check input:checked + label{color:var(--muted);text-decoration:line-through}
+  .progress{font-size:.9rem;color:var(--muted)}
+
+  /* 家人資料表 */
+  table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:.85rem;color:var(--muted);font-weight:600;white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  .tablewrap{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow-x:auto}
+
+  /* 航班卡 */
+  .flights{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .fl{list-style:none;margin:0;padding:0}
+  .fl li{display:flex;align-items:center;gap:10px;padding:7px 4px;border-bottom:1px solid var(--line)}
+  .fl li:last-child{border-bottom:none}
+  .fl li.pick{background:var(--pick);border-radius:8px}
+  .fl .tm{font-weight:800;font-size:1.12rem;width:52px}
+  .fl .ar{color:var(--muted);font-size:.9rem;width:70px}
+  .fl .no2{font-size:.9rem;color:var(--muted);margin-left:auto}
+  .tag{display:inline-block;padding:0 9px;border-radius:999px;font-size:.8rem;font-weight:700}
+  .uni{background:var(--uni-bg);color:var(--uni)} .mda{background:var(--mda-bg);color:var(--mda)}
+  .star{color:var(--red);font-weight:800}
+  .ord{display:inline-block;background:var(--red);color:#fff;font-size:.78rem;font-weight:800;border-radius:6px;padding:0 7px;margin-right:4px;white-space:nowrap}
+  .fl li.bigjet{outline:2px solid var(--mda);border-radius:8px;background:var(--mda-bg)}
+  .jet{display:inline-block;background:var(--mda);color:var(--card);font-size:.78rem;font-weight:800;border-radius:6px;padding:0 7px;white-space:nowrap}
+
+  .bus td:first-child{font-weight:700;white-space:nowrap}
+  .unknown{border-left:5px solid var(--q);background:var(--q-bg)}
+  .unknown ul{margin:4px 0;padding-left:1.2em}
+  .big-warn{border-left:5px solid var(--red);background:var(--red-bg)}
+
+  @media (max-width:640px){
+    body{font-size:16px}
+    .timeline{grid-template-columns:1fr}
+    .flights{grid-template-columns:1fr}
+    .days{grid-template-columns:repeat(2,1fr)}
+  }
+  @media print{ nav{display:none} .card,.tl{break-inside:avoid} }
+
+  /* ===== 普普插畫風 ===== */
+  .ticker{background:var(--orange);border-bottom:2px solid var(--ink);overflow:hidden;white-space:nowrap;font-size:.85rem;font-weight:700}
+  .ticker .track{display:inline-block;padding:5px 0;animation:tick 40s linear infinite}
+  @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){.ticker .track{animation:none}}
+  .hero{background:var(--mint);border-bottom:2px solid var(--ink);padding:30px 18px 34px;text-align:center;position:relative;overflow:hidden}
+  .hero .kick{display:inline-block;font-size:.72rem;font-weight:900;letter-spacing:.12em;border-bottom:2px solid var(--ink);margin-bottom:6px}
+  .hero h1{font-size:clamp(2rem,6vw,3.2rem);font-weight:900;line-height:1.15;letter-spacing:.02em;margin:4px 0 10px}
+  .hero .sub{color:var(--ink);font-weight:700;margin:0 auto 16px;max-width:640px}
+  .hero .stickers{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .sticker{display:inline-block;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:4px 16px;font-weight:900;box-shadow:3px 3px 0 var(--ink);transform:rotate(-3deg)}
+  .sticker:nth-child(2){background:var(--yellow);transform:rotate(2deg)}
+  .sticker:nth-child(3){background:var(--pink);transform:rotate(-1deg)}
+  .sticker.black{background:var(--ink);color:#fff;box-shadow:3px 3px 0 var(--yellow)}
+  .hero .deco{position:absolute;font-size:3rem;pointer-events:none}
+  main{padding-top:10px}
+  nav{background:rgba(255,255,255,.96);border-bottom:2px solid var(--ink);padding:10px 4px}
+  .tab{border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font-weight:900}
+  .tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  nav a{border:2px solid var(--ink);font-weight:700;transition:transform .1s,box-shadow .1s}
+  nav a:hover{background:var(--yellow);box-shadow:2px 2px 0 var(--ink);transform:translate(-1px,-1px)}
+  h2{font-size:1.75rem;font-weight:900;text-align:center;margin:60px 0 16px;line-height:1.3}
+  h2::before{content:"KINMEN 2027";display:block;width:max-content;margin:0 auto 4px;font-size:.62rem;letter-spacing:.14em;border-bottom:2px solid var(--ink);font-weight:900}
+  h3{font-weight:900}
+  h3::before{content:"";display:inline-block;width:.7em;height:.7em;background:var(--yellow);border:2px solid var(--ink);border-radius:50%;margin-right:8px;vertical-align:-1px}
+  .card,.tablewrap,.tl,.day{border:2px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink)}
+  .card{padding:18px 22px;margin:16px 0}
+  th,td{border-bottom:1px solid var(--soft)}
+  th{color:var(--ink);font-weight:900;background:var(--sky)}
+  .tablewrap{margin:16px 0}
+  .big-warn{background:var(--red-bg);border-left:2px solid var(--ink)}
+  .unknown{background:var(--q-bg);border-left:2px solid var(--ink)}
+  .card[style*="border-left"]{border-left:2px solid var(--ink)!important}
+  #tab-main > .card:first-of-type{background:var(--cream)}
+  .day.go{background:var(--sky);border-top:2px solid var(--ink)} .day.back{background:var(--mint);border-top:2px solid var(--ink)}
+  .day span{color:var(--ink)}
+  .tl.hot{background:var(--yellow);border:2px solid var(--ink)} .tl.hot .d{color:var(--ink)}
+  .ok,.q,.no,.ord,.jet{border:1.5px solid var(--ink);border-radius:999px;padding:0 8px}
+  .ok{background:var(--mint);color:var(--ink)} .q{background:var(--yellow);color:var(--ink)} .no{background:var(--pink);color:var(--ink)}
+  .ord{background:var(--pink);color:var(--ink)} .jet{background:var(--sky);color:var(--ink)}
+  .tag{border:1.5px solid var(--ink)}
+  .fl li.pick{background:var(--pick)} .fl li.bigjet{outline:2px solid var(--ink);background:var(--mda-bg)}
+  .check input{accent-color:var(--mint)}
+  .check li{border-bottom:1.5px dashed var(--ink)}
+  a{color:var(--mda);font-weight:700}
+  footer.end{background:var(--sky);border-top:2px solid var(--ink);text-align:center;padding:26px 18px;font-weight:900}
+
+  /* ===== 背景：進行中＝奶油黃方格紙；已完成＝藍紫點點 ===== */
+  body{--page:#fff8e1;--grid:rgba(79,191,139,.22);transition:background-color .35s;
+    background-color:var(--page);
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:26px 26px}
+  body[data-tab=arch]{--page:#e4e6ff;--grid:rgba(90,80,200,.28);
+    background-image:radial-gradient(var(--grid) 1.6px,transparent 1.8px);background-size:18px 18px}
+  nav{background:var(--page)!important}
+  .hero{background-color:var(--mint);background-image:radial-gradient(rgba(255,255,255,.35) 2.5px,transparent 3px);background-size:24px 24px;transition:background-color .35s}
+  body[data-tab=arch] .hero{background-color:#8f86e8}
+  body[data-tab=arch] .ticker{background:#c9c2ff}
+  body[data-tab=arch] h2::before{content:"ARCHIVE";}
+  body[data-tab=arch] th{background:#d6d2ff}
+
+  /* ===== 頁籤：檔案夾分頁 ===== */
+  .tabs{gap:0;align-items:flex-end;border-bottom:2px solid var(--ink);padding-left:10px;margin-bottom:6px}
+  .tab{flex:none;border:2px solid var(--ink);border-bottom:none;border-radius:14px 14px 0 0;padding:6px 22px 6px;margin-right:-2px;
+       font-size:.98rem;color:var(--ink);position:relative;top:0;opacity:.75;transition:padding .15s,opacity .15s}
+  .tab[data-tab=main]{background:var(--yellow)}
+  .tab[data-tab=arch]{background:#c9c2ff}
+  .tab.on{background-color:inherit;opacity:1;padding:11px 26px 8px;top:2px;z-index:1;color:var(--ink)}
+  .tab.on[data-tab=main]{background:var(--yellow)} .tab.on[data-tab=arch]{background:#c9c2ff}
+  .tab:not(.on):hover{opacity:1}
+  .tab.on::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:inherit}
+
+  /* ===== 標題波浪底線 ===== */
+  h2{padding-bottom:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='12' viewBox='0 0 120 12'%3E%3Cpath d='M0 6 Q10 0 20 6 T40 6 T60 6 T80 6 T100 6 T120 6' fill='none' stroke='%23ff8fa3' stroke-width='3'/%3E%3C/svg%3E") no-repeat center bottom}
+  body[data-tab=arch] h2{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='12' viewBox='0 0 120 12'%3E%3Cpath d='M0 6 Q10 0 20 6 T40 6 T60 6 T80 6 T100 6 T120 6' fill='none' stroke='%238f86e8' stroke-width='3'/%3E%3C/svg%3E")}
+
+
+  @media (max-width:640px){ h2{font-size:1.45rem} .hero .deco{display:none} .tab{padding:6px 12px} .tab.on{padding:10px 14px 8px} }
+  @media print{ .ticker,.hero .deco{display:none} .card,.tablewrap{box-shadow:none} }
+  .bag{background:#fff}
+  .bagrow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .bagbox{border:2px solid var(--ink);border-radius:14px;padding:12px 14px;background:var(--sky);text-align:center;line-height:1.35}
+  .bagbox:nth-child(2){background:var(--mint)}
+  .bagbox.warn{background:var(--yellow)}
+  .bagbox .lb{font-weight:900;font-size:.95rem}
+  .bagbox .big{font-size:1.9rem;font-weight:900;margin:4px 0}
+  .bagbox.warn .big{font-size:1.35rem;margin:10px 0}
+  .bagbox .big small{font-size:1rem}
+  .bagbox .ft{font-size:.85rem}
+  @media (max-width:640px){.bagrow{grid-template-columns:1fr}}
+  /* ===== 手機版 ===== */
+  .maphint{display:none}
+  @media (max-width:640px){
+    main{padding:18px 12px 60px}
+    .card{padding:14px 14px}
+    .days{grid-template-columns:repeat(3,1fr);gap:6px}
+    .day b{font-size:1rem}
+    .mapwrap{overflow-x:auto}
+    .mapwrap svg{min-width:760px}
+    .maphint{display:block;font-size:.85rem;font-weight:700;margin:0 0 6px}
+    .tablewrap{overflow-x:visible}
+    table.stack .hrow{display:none}
+    table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%}
+    table.stack tr{padding:10px 4px;border-bottom:2px dashed var(--ink)}
+    table.stack tr:last-child{border-bottom:none}
+    table.stack td{border:none;padding:3px 12px;white-space:normal!important}
+    table.stack td:first-child{font-weight:900;font-size:1.05rem}
+    table.stack td[data-label]::before{content:attr(data-label);display:inline-block;font-size:.75rem;font-weight:900;background:var(--sky);border:1.5px solid var(--ink);border-radius:999px;padding:0 8px;margin-right:6px;vertical-align:1px}
+    body[data-tab=arch] table.stack td[data-label]::before{background:#d6d2ff}
+    table.stack input,table.stack select{width:100%}
+  }
+</style>
+</head>
+<body data-tab="main">
+<div class="ticker" aria-hidden="true"><div class="track">　✈ 2/6 初一出發！　🎫 機票已付款：AE763 去・AE770 回　🚐 機場接送比價中　🏠 下一步：訂住宿　🥟 貢糖・菜刀・高粱酒　🎆 初一晚上烈嶼煙火　　✈ 2/6 初一出發！　🎫 機票已付款：AE763 去・AE770 回　🚐 機場接送比價中　🏠 下一步：訂住宿　🥟 貢糖・菜刀・高粱酒　🎆 初一晚上烈嶼煙火　</div></div>
+<header class="hero">
+  <span class="deco" style="left:4%;top:18%">✈️</span>
+  <span class="deco" style="right:5%;top:14%">🏮</span>
+  <span class="deco" style="left:9%;bottom:10%">🥟</span>
+  <span class="deco" style="right:9%;bottom:8%">🎆</span>
+  <div class="kick">A FAMILY TRIP TO KINMEN</div>
+  <h1>2027 春節金門行</h1>
+  <p class="sub">台中出發・全家 4 人・2027/2/6（六，初一）～ 2/8（一，初三）<br>玩 3 天住 2 晚</p>
+  <div class="stickers">
+    <span class="sticker">HAPPY 新年</span>
+    <span class="sticker">FOR 全家</span>
+    <span class="sticker">金門 GO!</span>
+    <span class="sticker black" id="countdown">倒數中</span>
+  </div>
+</header>
+<main>
+
+  <nav>
+    <div class="tabs">
+      <button type="button" class="tab on" data-tab="main">🗺 進行中</button>
+      <button type="button" class="tab" data-tab="arch">📦 已完成</button>
+    </div>
+    <div class="links" data-for="main">
+      <a href="#ticket">✈ 我的機票</a>
+      <a href="#plan">✅ 行程</a>
+      <a href="#map">🗺 地圖</a>
+      <a href="#eat">🥟 必吃必買</a>
+      <a href="#stay">🏠 住宿</a>
+      <a href="#traffic">🚗 交通</a>
+      <a href="#budget">💰 預算</a>
+      <a href="#bus">🚌 台灣好行</a>
+      <a href="#fun">🎉 過年熱鬧嗎</a>
+      <a href="#unsure">❓ 不確定的事</a>
+      <a href="#src">🔗 來源</a>
+    </div>
+    <div class="links" data-for="arch" hidden>
+      <a href="#key">⏰ 關鍵時間</a>
+      <a href="#prep">📋 搶票準備</a>
+      <a href="#flights">✈ 航班</a>
+      <a href="#review">⭐ 航空公司評價</a>
+    </div>
+  </nav>
+
+  <p class="small muted" style="margin-top:14px">
+    標示說明：<span class="ok">已核實</span>官方網站上有寫　<span class="q">不確定</span>沒查到官方資料，或只是依往年推測
+  </p>
+
+  <section id="tab-main" class="tabpane">
+  <!-- ============ 進度 ============ -->
+  <div class="card" style="border-left:5px solid var(--mda);margin-top:16px">
+    <h3 style="margin-top:0">📌 我的進度 <span class="small muted">（打勾會記在這台電腦）</span></h3>
+    <ul class="check" data-group="prog">
+      <li><input type="checkbox" id="p1"><label for="p1"><b>① 訂機票</b> <span class="ok">✅ 已完成・已付款</span><br>去程 <b>AE763</b> 2/6 10:15 → 11:20；回程 <b>AE770</b> 2/8 18:45 → 19:40（大飛機）。華信，4 人，共 <b>17,852 元</b>。</label></li>
+      <li><input type="checkbox" id="p2"><label for="p2"><b>② 預約機場接送</b> <span class="q">比價中</span>：去程 <b>2/6 08:00</b> 家樓下接，回程 <b>2/8 19:40</b> 機場接（填航班 AE770）。回程已先在 Jiayun 訂一筆，<b>2/7 19:40 前</b>可以免費取消。</label></li>
+      <li><input type="checkbox" id="p3"><label for="p3"><b>③ 訂住宿</b>（2/6、2/7 兩晚，4 人）：建議住金城。訂之前確認標價是一晚還是兩晚、能不能住 4 人、有沒有含早餐。</label></li>
+      <li><input type="checkbox" id="p4"><label for="p4"><b>④ 安排行程</b>：1 月中查 2027 年的春節活動和台灣好行公告，預約金門當地的交通（機車、包車或計程車）。</label></li>
+    </ul>
+  </div>
+
+  <!-- ============ 我的機票 ============ -->
+  <h2 id="ticket">✈ 我的機票 <span class="ok">✅ 已付款</span></h2>
+  <div class="days">
+    <div class="day go"><b>2/6 六</b><span>初一・去程</span></div>
+    <div class="day"><b>2/7 日</b><span>初二</span></div>
+    <div class="day back"><b>2/8 一</b><span>初三・回程</span></div>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th></th><th>班次</th><th>時間</th><th>機型</th><th>票價（每人）</th></tr></thead>
+      <tbody>
+        <tr><td><b>去程 2/6</b></td><td>華信 <b>AE763</b></td><td><b>10:15</b> 台中 → <b>11:20</b> 金門</td><td>ATR72（螺旋槳）</td><td><b>2,286</b> 元</td></tr>
+        <tr><td><b>回程 2/8</b></td><td>華信 <b>AE770</b></td><td><b>18:45</b> 金門 → <b>19:40</b> 台中</td><td>737-800（大飛機）</td><td><b>2,177</b> 元</td></tr>
+        <tr style="background:var(--yellow)"><td colspan="4"><b>合計</b>：每人來回 4,463 元 × 4 人</td><td><b>17,852 元</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card bag">
+    <h3 style="margin-top:0">🧳 行李規定（華信經濟艙）</h3>
+    <div class="bagrow">
+      <div class="bagbox"><div class="lb">免費託運</div><div class="big">10 <small>公斤</small></div><div class="ft">每人・不用另外買</div></div>
+      <div class="bagbox"><div class="lb">隨身行李</div><div class="big">1 件・7 <small>公斤</small></div><div class="ft">每人・以此為原則</div></div>
+      <div class="bagbox warn"><div class="lb">一定要託運</div><div class="big">🔪 菜刀・🍶 高粱酒</div><div class="ft">放隨身會在安檢被沒收</div></div>
+    </div>
+    <p class="small" style="margin-top:10px">💡 回程買伴手禮前先想好：菜刀和酒都很重，<b>回程託運</b>最容易超重。超過 10 公斤要另外付費。</p>
+  </div>
+  <div class="card small big-warn">
+    <ul style="margin:0;padding-left:1.2em">
+      <li><b>只能搭當天、當班次</b>，錯過就作廢。退票手續費：出發 7 天前 10%、1～6 天前 20%、當天 30%（春節規定）。</li>
+      <li><b>報到</b>：起飛前 30 分鐘截止，建議提早 1 小時到機場。帶身分證正本，劃位時說 4 個人要坐一起。</li>
+    </ul>
+  </div>
+
+  <!-- ============ 行程 ============ -->
+  <h2 id="plan">✅ 確定行程：初一～初三（玩 3 天、住 2 晚）</h2>
+  <p class="small muted">年夜飯在家裡吃，初一一早出發。各天的活動是參考 2026 年的情況，2027 年要等 1 月公告。</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>日期</th><th>安排</th></tr></thead>
+      <tbody>
+        <tr><td><b>2/6（六）初一</b><br><span class="small muted">去程</span></td><td>
+          • <b>08:00</b> 接送到家樓下，搭 <b>AE763（10:15 → 11:20）</b>。<br>
+          • <b>11:20 抵達</b> → 約 11:40 出機場 → 搭計程車到金城，大約 15～20 分鐘（估計）。<br>
+          • 先到民宿<b>寄放行李</b>（入住通常是下午，請先問民宿能不能寄放）。<br>
+          • <b>約 12:00 吃午餐</b>：老店早餐（文記到 13:00、永春到 13:30）有點趕，也可以留到初二、初三早上再吃。<br>
+          • 逛<b>金城</b>：天后宮的新春嘉年華（2026 年是 9:00–16:00）、舞龍舞獅、老街、模範街、莒光樓。<br>
+          • 晚上去<b>小金門看春節煙火</b>（2026 年是 20:00–20:30），計程車要<b>先預約來回</b>。</td></tr>
+        <tr><td><b>2/7（日）初二</b></td><td>
+          • 一早吃廣東粥或燒餅（老店大多下午 1 點就收）。<br>
+          • 去<b>金沙</b>一帶：沙美老街、金沙戲院、山后民俗村、獅山砲陣地；或是去新春農業展。<br>
+          • 不騎車的話，這天最適合<b>包車</b>。</td></tr>
+        <tr><td><b>2/8（一）初三</b><br><span class="small muted">回程</span></td><td>
+          • 早上在金城吃早餐、<b>買伴手禮</b>。嘉年華和農業展往年辦到初三。<br>
+          • 搭 <b>AE770（18:45 → 19:40，大飛機）</b>回台中。下午還能多逛一下。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ============ 地圖 ============ -->
+  <h2 id="map">🗺 金門小地圖</h2>
+  <p class="small muted">示意圖，沒有照比例，只用來看大概的方位。實際路線請用 Google 地圖。</p>
+  <div class="card mapwrap" style="padding:10px">
+    <p class="maphint">👉 左右滑動看完整地圖</p>
+    <svg viewBox="0 0 820 440" role="img" aria-label="金門景點示意地圖" style="width:100%;height:auto;display:block;font-family:inherit">
+      <defs>
+        <style>
+          .sea{fill:var(--mda-bg)}
+          .land{fill:var(--card);stroke:var(--muted);stroke-width:2}
+          .town{font-size:19px;font-weight:800;fill:var(--ink)}
+          .lbl{font-size:13px;fill:var(--ink)}
+          .sub2{font-size:12px;fill:var(--muted)}
+          .dot-see{fill:var(--uni)} .dot-eat{fill:var(--red)} .dot-air{fill:var(--mda)} .dot-ev{fill:#c77700}
+        </style>
+      </defs>
+      <rect class="sea" x="0" y="0" width="820" height="440" rx="12"/>
+      <text x="20" y="30" class="sub2">↑ 北　　（對岸是廈門）</text>
+
+      <!-- 烈嶼 -->
+      <path class="land" d="M95,250 C100,225 140,215 170,228 C195,240 200,270 190,295 C178,320 140,330 115,318 C92,305 88,275 95,250 Z"/>
+      <text x="82" y="205" class="town">小金門（烈嶼）</text>
+
+      <!-- 大金門 -->
+      <path class="land" d="M240,175 C238,140 265,118 295,125 C325,130 345,150 380,160 C410,168 430,190 455,195
+        C480,198 495,170 520,140 C545,105 590,80 640,78 C690,76 735,95 750,130 C765,170 760,230 740,270
+        C720,310 680,335 630,335 C590,335 560,318 530,305 C505,295 490,300 470,305
+        C440,312 410,330 370,340 C330,348 285,345 260,325 C235,305 232,270 238,240 C242,215 241,195 240,175 Z"/>
+
+      <!-- 金門大橋 -->
+      <line x1="190" y1="262" x2="245" y2="245" stroke="var(--muted)" stroke-width="5" stroke-linecap="round"/>
+      <text x="196" y="236" class="sub2">金門大橋</text>
+
+      <!-- 鄉鎮 -->
+      <text x="270" y="300" class="town">金城</text>
+      <text x="300" y="200" class="town">金寧</text>
+      <text x="565" y="320" class="town">金湖</text>
+      <text x="610" y="190" class="town">金沙</text>
+
+      <!-- 景點（綠） -->
+      <circle cx="262" cy="148" r="7" class="dot-see"/><text x="275" y="153" class="lbl">古寧頭戰史館・慈湖</text>
+      <circle cx="252" cy="318" r="7" class="dot-see"/><text x="200" y="345" class="lbl">水頭聚落</text>
+      <circle cx="315" cy="330" r="7" class="dot-see"/><text x="326" y="335" class="lbl">翟山坑道</text>
+      <circle cx="455" cy="215" r="7" class="dot-see"/><text x="404" y="240" class="lbl">瓊林聚落</text>
+      <circle cx="590" cy="230" r="7" class="dot-see"/><text x="602" y="235" class="lbl">太武山</text>
+      <circle cx="585" cy="280" r="7" class="dot-see"/><text x="520" y="268" class="lbl">榕園・太湖</text>
+      <circle cx="670" cy="305" r="7" class="dot-see"/><text x="660" y="328" class="lbl">陳景蘭洋樓</text>
+      <circle cx="712" cy="128" r="7" class="dot-see"/><text x="660" y="160" class="lbl">山后民俗村・獅山砲陣地</text>
+      <circle cx="650" cy="88" r="7" class="dot-see"/><text x="662" y="93" class="lbl">馬山觀測所</text>
+
+      <!-- 吃買（紅） -->
+      <circle cx="300" cy="275" r="8" class="dot-eat"/><text x="320" y="270" class="lbl">金城老街・模範街・莒光樓</text>
+      <text x="320" y="287" class="sub2">廣東粥、燒餅、蚵仔麵線、伴手禮</text>
+      <circle cx="630" cy="125" r="8" class="dot-eat"/><text x="616" y="112" class="lbl" text-anchor="end">沙美老街</text>
+      <text x="616" y="130" class="sub2" text-anchor="end">閩式燒餅・金沙戲院</text>
+
+      <!-- 活動（橘） -->
+      <circle cx="160" cy="300" r="8" class="dot-ev"/><text x="105" y="370" class="sub2">初一晚上：春節煙火（2026 年在上林）</text>
+
+      <!-- 機場（藍） -->
+      <circle cx="480" cy="300" r="10" class="dot-air"/><text x="430" y="330" class="lbl" style="font-weight:800">✈ 尚義機場</text>
+
+      <!-- 圖例 -->
+      <g transform="translate(20,395)">
+        <circle cx="8" cy="0" r="7" class="dot-air"/><text x="20" y="5" class="lbl">機場</text>
+        <circle cx="80" cy="0" r="7" class="dot-see"/><text x="92" y="5" class="lbl">景點</text>
+        <circle cx="152" cy="0" r="7" class="dot-eat"/><text x="164" y="5" class="lbl">吃・買</text>
+        <circle cx="232" cy="0" r="7" class="dot-ev"/><text x="244" y="5" class="lbl">春節活動</text>
+        <text x="340" y="5" class="sub2">機場到金城或山外開車大約 15～20 分鐘（估計值）</text>
+      </g>
+    </svg>
+  </div>
+
+  <!-- ============ 必吃必買 ============ -->
+  <h2 id="eat">🥟 必吃・必買</h2>
+  <p class="small"><span class="q">不確定</span>以下是多篇美食、旅遊文章都有推薦的店，地址和營業時間以文章寫的為準。<b>春節期間有沒有開都不確定</b>，金門的老店常賣完就收，或臨時休息，建議出發前用 Google 地圖或電話確認。</p>
+
+  <h3>必吃（早餐小吃是金門的重頭戲，要早起）</h3>
+  <p class="small">⏰ <b>大部分老店<u>下午 1 點左右就收了</u></b>，一定要排在早上或中午前去。你們的日期 2/6 是週六、2/7 是週日、2/8 是週一。營業時間是網路文章寫的平常時間，<b>春節可能不一樣</b>，出發前請打電話確認。</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>店家</th><th>吃什麼</th><th>營業時間（平常）</th><th>公休</th><th>地址・電話</th></tr></thead>
+      <tbody>
+        <tr><td><b>永春廣東粥</b><br><span class="small muted">1930 年創立</span></td><td>廣東粥＋油條</td><td><b>06:00–13:30</b></td><td>每天營業<br><span class="small"><span class="q">不確定</span>有文章說週一的時間不一定</span></td><td class="small">金城鎮莒光路 162 之 2 號<br>082-327292</td></tr>
+        <tr><td><b>壽記廣東粥</b></td><td>廣東粥</td><td><span class="q">不確定</span>舊資料寫 10:00–13:00（週末 9:00 開）</td><td><span class="q">不確定</span>曾經連休好幾天</td><td class="small">金城鎮莒光路一段 50 弄附近</td></tr>
+        <tr><td><b>文記蚵仔麵線</b><br><span class="small muted">將近 70 年的老店</span></td><td>蚵仔大腸麵線</td><td><b>05:00–13:00</b></td><td>每天營業（偶爾會在臉書公告連休）</td><td class="small">金城鎮中興市場 37 號<br>082-321649</td></tr>
+        <tr><td><b>標記小吃店</b></td><td>麵線糊、廣東粥、蛋餅、燒餅</td><td>06:00 開門<br><span class="q">不確定</span>幾點收沒查到</td><td><span class="q">不確定</span>有遊客第一天去沒開</td><td class="small">金城鎮東門市場旁</td></tr>
+        <tr><td><b>沙美閩式燒餅專賣店</b></td><td>現烤甜、鹹燒餅</td><td>07:00–15:00<br><span class="small muted">另一篇文章寫到 14:00，賣完就提早收</span></td><td><span class="q">說法不一</span>有的寫週六、有的寫週四<br><b>2/6 初一剛好是週六</b>，要先打電話問</td><td class="small">金沙鎮博愛街 48 號<br>082-352922</td></tr>
+        <tr><td><b>三寶齋燒餅</b></td><td>甜、鹹燒餅</td><td><b>10:00–17:00</b></td><td><b>週三</b>（你們的日期不受影響）</td><td class="small">金城鎮模範街 10 號</td></tr>
+        <tr><td><b>王阿婆小吃店</b></td><td>蚵仔麵線</td><td><span class="q">不確定</span>沒查到</td><td><span class="q">不確定</span></td><td class="small">金沙鎮山后民俗村</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>必買伴手禮</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>買什麼</th><th>常被推薦的店</th><th>備註</th></tr></thead>
+      <tbody>
+        <tr><td><b>貢糖</b></td><td>聖祖貢糖（有觀光工廠）、陳金福號（百年老店）、金瑞成、天工貢糖</td><td>最經典，可以先試吃再買</td></tr>
+        <tr><td><b>菜刀</b></td><td>金合利鋼刀（觀光工廠）、金永利鋼刀</td><td>用砲彈殼打造。<b>回程搭飛機一定要放進託運行李</b></td></tr>
+        <tr><td><b>高粱酒</b></td><td>金門酒廠直營門市（金城廠、金寧廠）</td><td>品項最齊全。酒類一樣要放託運，而且要注意 10 公斤的行李限重</td></tr>
+        <tr><td><b>一條根</b></td><td>王大夫一條根、金太武一條根</td><td>貼布、精油、酸痛噴劑，買給長輩很適合</td></tr>
+        <tr><td><b>牛肉乾</b></td><td>良金牧場、高坑牛肉乾</td><td>金門牛肉很有名</td></tr>
+        <tr><td><b>高粱蛋捲</b></td><td>淳新商號（模範街）</td><td>有 8 種以上的口味</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">💡 伴手禮建議<b>最後一天在金城</b>一次買齊，買完直接放上車，回程去機場剛好。菜刀、高粱酒要託運，<b>4 個人一共 40 公斤的免費託運額度</b>（以華信每人 10 公斤計，立榮的額度不確定），買多的話請注意重量。</p>
+
+  <!-- ============ 住宿 ============ -->
+  <h2 id="stay">🏠 住哪一區比較好（不租汽車）</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>區域</th><th>推薦度</th><th>原因</th></tr></thead>
+      <tbody>
+        <tr style="background:var(--pick)"><td><b>金城</b>（市區、老街附近）</td><td>⭐⭐⭐ 最推薦</td><td>必吃老店（永春廣東粥、文記、三寶齋等）都在金城，<b>走路就到</b>。初一天后宮的嘉年華也在這裡（2026 年）。台灣好行 A、B、F、G 線從<b>金城車站</b>發車。離金門大橋最近，去小金門看煙火最方便。初三可以直接在這裡買伴手禮。</td></tr>
+        <tr><td><b>金湖</b>（山外、新市一帶）</td><td>⭐⭐ 可以</td><td>是第二大的市區，有店家可以吃飯。離<b>機場最近</b>。台灣好行 C、D、E 線從山外車站發車。缺點是吃早餐、逛金城和看煙火都要搭車。</td></tr>
+        <tr><td><b>金寧</b>（慈湖、下埔下一帶）</td><td>⭐ 有車再考慮</td><td>離金城和金門大橋不遠，風景好。但附近比較鄉下，<b>不租車的話</b>，吃飯和移動都要叫車。</td></tr>
+        <tr><td><b>烈嶼</b>（小金門）</td><td>⭐ 房間很好的話可以</td><td>每天出門都要過金門大橋，大約多花 2,000～2,500 元計程車費（見下方估算）。好處是初一的煙火就在烈嶼。</td></tr>
+        <tr><td><b>金沙</b>（北邊）</td><td>✗ 不推薦</td><td>離金城、機場和大部分活動都遠，不租車的話會花很多時間和計程車錢。</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card small">
+    <b>如果想住烈嶼（小金門）：計程車費估算</b>
+    <p><span class="ok">已核實</span>金門計程車費率（2024/1/1 起）：起跳 <b>100 元（1 公里）</b>，之後每 200 公尺加 5 元（等於每公里 25 元）。<b>春節期間（除夕前一天到年假結束）全天都照夜間費率，加收 2 成</b>。一台計程車可以坐 4 個人。</p>
+    <div class="tablewrap" style="margin:6px 0">
+      <table>
+        <thead><tr><th>從烈嶼北邊出發到</th><th>估計距離</th><th>估計車資（春節加 2 成後）</th></tr></thead>
+        <tbody>
+          <tr><td>金城（老街、金城車站）</td><td>約 12～14 公里</td><td><b>約 450～550 元</b></td></tr>
+          <tr><td>尚義機場</td><td>約 18～20 公里</td><td><b>約 650～750 元</b></td></tr>
+          <tr><td>金沙（沙美、山后）</td><td>約 28～32 公里</td><td><b>約 950～1,150 元</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><span class="q">不確定</span>距離是我從地圖估的，不是實際量測，塞車或等候也會加錢。<b>3 天的計程車費，大約比住金城多 2,000～2,500 元</b>（4 人合計）。</p>
+    <p><b>優點</b>：初一晚上的煙火就在烈嶼（2026 年在上林），看完很快就能回房間。<br>
+    <b>省錢方法</b>：15 路「金烈幹線」公車從金城車站開到九宮碼頭，尖峰時段約 30 分鐘一班、離峰約 1 小時一班，每趟 12 元。<span class="q">不確定</span>民宿離公車站多遠、春節班次會不會調整，都要先確認。也可以問民宿有沒有提供接送。</p>
+  </div>
+  <p class="small"><span class="q">不確定</span>以上是依地理位置和本頁查到的資料（店家地址、好行發車站）判斷的，車程都是估計。春節房間很搶手，<b>機票搶到後就馬上訂房</b>。訂房時可以順便問民宿：能不能幫忙載行李、能不能推薦計程車司機。</p>
+
+  <!-- ============ 交通 ============ -->
+  <h2 id="traffic">🚗 交通規劃</h2>
+
+  <h3>① 彰化 ⇄ 台中清泉崗機場接送</h3>
+  <div class="card small" style="border-left:5px solid var(--uni)">
+    <p><b>目前狀態</b>：<span class="q">比價中</span>。回程已先在 Jiayun 訂一筆，<b>2/7 19:40 前</b>可以免費取消，比完價再決定要不要換。</p>
+    <div class="tablewrap" style="margin:6px 0">
+      <table>
+        <thead><tr><th>選項</th><th>單程</th><th>說明</th></tr></thead>
+        <tbody>
+          <tr><td><b>Jiayun</b>（平台）</td><td><b>1,875</b></td><td>5 人座轎車，評價 4.9 分（20 則），免費等候 90 分鐘</td></tr>
+          <tr><td>LongPingAn（平台）</td><td>2,550</td><td>同一個平台上的其他業者</td></tr>
+          <tr><td>Autolease（平台）</td><td>2,650</td><td>同一個平台上的其他業者</td></tr>
+          <tr><td>8～9 人座</td><td>2,500</td><td>過年價格，最多放 8 件 28 吋行李</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">比價時可以問：過路費有沒有含、班機延誤要不要加錢、行李放不放得下、能不能先付訂金。</p>
+    <p><b>行李（Jiayun）</b>：上限是 3 件 24 吋（或 2 件 26 吋、1 件 28 吋）。你們 4 個 20 吋（或 3 個 20 吋加 1 個行李袋）的總體積比較小，應該放得下。</p>
+    <div class="tablewrap" style="margin:6px 0">
+      <table>
+        <thead><tr><th></th><th>接送時間</th><th>說明</th></tr></thead>
+        <tbody>
+          <tr><td><b>去程 2/6</b></td><td><b>08:00</b> 家樓下</td><td>導航約 35～38 分鐘（走國道 3 號，有收費路段），約 08:35～08:50 到機場。10:15 起飛，09:45 前要報到。免費取消期限約 2/5 08:00。</td></tr>
+          <tr><td><b>回程 2/8</b></td><td><b>19:40</b> 台中機場</td><td>AE770 19:40 降落，出航廈約 15～25 分鐘，約 20:40～20:50 到家。<b>2/7 19:40 前</b>可以免費取消。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>還要確認的事：<b>過路費</b>有沒有包含；訂單上填航班號碼 <b>AE770</b>，延誤時司機會照實際降落時間來接。</p>
+  </div>
+
+  <h3>② 在金門怎麼移動（不租汽車）</h3>
+  <p class="small">以下以<b>方案 B：初一～初三（2/6 週六～2/8 週一）</b>來規劃。</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>方式</th><th>費用（4 人）</th><th>優點</th><th>缺點</th></tr></thead>
+      <tbody>
+        <tr><td><b>🛵 租機車</b><br><span class="small muted">2 台，每台載 2 人</span></td>
+          <td><b>約 2,700～3,600</b><br><span class="small muted">每台每天約 300～600 元 × 2 台 × 3 天</span></td>
+          <td>最便宜、最自由，想去哪就去哪。初一晚上可以自己騎去小金門看煙火</td>
+          <td>⚠ 要有 <b>2 個人有機車駕照</b>（一般要重型機車駕照，各家要求不太一樣）<br>⚠ 2 月可能又冷又風大，下雨就很狼狽<br>⚠ 行李放不下，要先送到民宿</td></tr>
+        <tr><td><b>🚌 台灣好行＋公車＋計程車</b></td>
+          <td><b>約 4,000～5,500</b><br><span class="small muted">好行二日券 700 × 4 人＝2,800，加上計程車</span></td>
+          <td>不用騎車，不怕冷。一般公車每趟只要 12 元</td>
+          <td>好行每條線一天只有 1～2 班，時間很死。去機場、看煙火要另外搭計程車</td></tr>
+        <tr><td><b>🚕 包車 1 天＋其他天搭好行或計程車</b></td>
+          <td><b>約 5,500～8,500</b><br><span class="small muted">包車 8 小時約 3,000～6,500</span></td>
+          <td>最輕鬆，司機兼導遊，景點可以自己挑</td>
+          <td>最貴。春節包車要很早預約</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card" style="border-left:5px solid var(--uni)">
+    <b>我的建議</b>
+    <ul style="margin:6px 0;padding-left:1.2em">
+      <li><b>有 2 個人會騎機車、也不怕冷</b> → <b>租 2 台機車</b>，最省錢也最自由。可以選有<b>機場取車</b>的車行，行李請民宿幫忙處理，或先搭計程車把行李送到民宿。</li>
+      <li><b>不想騎車，或天氣不好</b> → 參考下面的安排：
+        <ul style="margin:4px 0;padding-left:1.2em">
+          <li><b>2/6 初一</b>：機場搭計程車到民宿放行李，再到<b>金城</b>逛天后宮嘉年華和老街（金城市區用走的就可以）。晚上的煙火在小金門，要搭計程車來回，<b>請先跟司機約好回程時間</b>。</li>
+          <li><b>2/7 初二</b>：<b>包車一天</b>（金沙、山后、古寧頭、農業展），或是搭台灣好行的路線。</li>
+          <li><b>2/8 初三</b>：早上在金城吃早餐、買伴手禮，再搭計程車去機場。</li>
+        </ul></li>
+    </ul>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>交通方式</th><th>重點資料</th></tr></thead>
+      <tbody>
+        <tr><td>🛵 機車</td><td>
+          • 125cc 一天約 300～500 元，電動機車一天約 450～600 元。大多是 24 小時算一天。<br>
+          • 尚義機場有車行可以取車（例如三德、金豐）。<br>
+          • <span class="q">不確定</span>駕照規定各家說法不同，有的寫要「重型機車駕照」，有的只寫「台灣駕照」，<b>預約時請直接問</b>。<br>
+          • <span class="q">不確定</span>春節會不會加價，要問車行。</td></tr>
+        <tr><td>🚌 台灣好行</td><td>
+          • 半日券 250、<b>一日券 400</b>（可搭任 2 條路線）、<b>二日券 700</b>（48 小時內不限次數）。<br>
+          • 可以在 kinmendiway.com 網路購票，也可以在超商、金城和山外車站、尚義機場買。<br>
+          • 你們的日期：2/6 週六、2/7 週日，E（週六）、F（週日）、G 線（週末）都有開，<b>選擇比較多</b>。<br>
+          • <span class="q">不確定</span>二日券能不能也搭一般公車，網路上的說法不一樣。</td></tr>
+        <tr><td>🚌 一般公車</td><td>
+          • 全票<b>每趟 12 元</b>。<br>
+          • <span class="q">不確定</span>春節的班次會不會調整，2027 年的公告還沒出來。</td></tr>
+        <tr><td>🚕 計程車</td><td>
+          • 適合機場到民宿、晚上看煙火這類短程。<br>
+          • <b>金門應該沒有 Uber 可以叫車</b>（只有 Uber Eats 外送）。<span class="q">不確定</span>沒有官方公告，可以出發前打開 Uber App，把地點設在金門看看。<br>
+          • 叫車方式：在機場或市區的計程車排班處搭車，或打車行、司機的電話。建議<b>請民宿推薦熟識的司機</b>，先把電話存好。初一看煙火、初三去機場都<b>先預約</b>。<br>
+          • 有網友反映司機喊一口價，<b>上車前請司機跳錶</b>。不按錶收費可以打 1950 申訴。<br>
+          • <span class="q">不確定</span>官方費率沒有查到。</td></tr>
+        <tr><td>🚐 包車</td><td>
+          • 民宿業者的報價：4 小時 2,000 元、8 小時 4,000 元。<br>
+          • 旅行社 8 小時方案：約 5,000～6,500 元（假日比較貴）。<br>
+          • 也可以問縣政府認證的「觀光解說計程車」，有司機兼導覽。<br>
+          • ⚠ 春節很搶手，<b>機票搶到後就先問</b>。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ============ 預算 ============ -->
+  <h2 id="budget">💰 預算估算（4 個大人、方案 B：2/6～2/8，住 2 晚，不租汽車）</h2>
+  <p class="small"><span class="q">全部都是估算</span>價格是從網路文章和往年的資料推算的，春節可能會更貴。家裡如果有未滿 12 歲的小孩，機票會比較便宜（兒童票是全票的 9 折）。</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>項目</th><th>省錢版<br><span class="small muted">民宿＋機車</span></th><th>舒適版<br><span class="small muted">飯店＋包車</span></th><th>怎麼算的</th></tr></thead>
+      <tbody>
+        <tr><td><b>✈ 機票</b>（4 人來回）</td><td>17,852</td><td>17,852</td><td class="small"><span class="ok">已付款</span>去程 AE763 每人 2,286 元、回程 AE770 每人 2,177 元，共 4 人。</td></tr>
+        <tr><td><b>🏠 住宿</b>（2 晚，4 人房）</td><td>6,000</td><td>12,000</td><td class="small">民宿 4 人房平日約 2,200～3,800 元，春節要再加價。省錢版以每晚 3,000 元計，舒適版以每晚 6,000 元（飯店）計。</td></tr>
+        <tr><td><b>🛵 金門交通</b></td><td>3,000</td><td>8,000</td><td class="small">省錢版：機車 2 台 × 3 天，含油錢或充電。舒適版：包車 1 天，加上台灣好行和計程車。</td></tr>
+        <tr><td><b>🍜 餐費</b>（約 7 餐）</td><td>6,000</td><td>11,000</td><td class="small">初一 2 餐、初二 3 餐、初三 2 餐。每人每餐約 200～400 元。年夜飯在家吃，不用另外算。</td></tr>
+        <tr><td><b>🚐 彰化 ⇄ 台中機場接送</b>（來回）</td><td>3,750</td><td>5,000</td><td class="small"><span class="q">比價中</span>最便宜 Jiayun 單程 1,875 元，8～9 人座單程 2,500 元，各算 2 趟。</td></tr>
+        <tr><td><b>🎟 門票、雜支</b></td><td>1,000</td><td>3,000</td><td class="small">大部分景點和春節活動免費。另外預留一點計程車費。</td></tr>
+        <tr style="font-weight:800;font-size:1.1rem"><td>合計（不含伴手禮）</td><td>約 37,600</td><td>約 56,900</td><td class="small">平均每人約 9,400～14,200 元</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">伴手禮（貢糖、菜刀、高粱酒等）另外估，一般預留 2,000～5,000 元。</p>
+  <p class="small">💡 <b>最大的差別在交通和住宿</b>：機車和包車差大約 5,000 元，民宿和飯店差大約 6,000 元。如果不騎機車，又想省錢，可以選「台灣好行＋計程車」，交通費大約 4,000～5,500 元。</p>
+
+  <!-- ============ 台灣好行 ============ -->
+  <h2 id="bus">🚌 台灣好行（金門）過年有沒有開？</h2>
+
+  <div class="card unknown">
+    <b>結論：2027 年春節的公告還沒有出來。以下是依往年情況推測。</b> <span class="q">不確定</span>
+    <ul>
+      <li>目前唯一查到、有寫春節營運方式的官方公告是 <b>2024 年（民國 113 年）</b>的：
+        <br>「<b>除夕：台灣好行 A～G 七條路線停駛</b>」、「<b>初一起：恢復正常時間發車</b>，並視搭乘人數機動加開班次」。</li>
+      <li>如果 2027 年也一樣，你們的 <b>2/6～2/8（初一到初三）都可以搭</b>。</li>
+      <li>2025、2026 兩年的春節公告這次沒有找到，所以沒辦法確認後來有沒有改。</li>
+      <li>2024 年的公告也寫到，除夕當天一般公車從下午 5 點起收班停駛。</li>
+    </ul>
+  </div>
+
+  <div class="tablewrap">
+    <table class="bus">
+      <thead><tr><th>路線</th><th>出發點・發車時間</th><th>行駛日</th><th>你的日期可以搭嗎？</th></tr></thead>
+      <tbody>
+        <tr><td>A 水頭翟山線</td><td>金城車站 08:25（約 12:03 回到金城）</td><td><span class="q">不確定</span>官網沒寫</td><td>2/6–2/8 應該可以</td></tr>
+        <tr><td>B 古寧頭戰場線</td><td>金城車站 13:25（約 17:19 回到金城）</td><td><span class="q">不確定</span>官網沒寫</td><td>2/6–2/8 應該可以</td></tr>
+        <tr><td>C 獅山民俗村線</td><td>山外車站 08:25（約 12:15 回到山外）</td><td>週二到週日；週一另有一個版本</td><td>2/6、2/7 可以；2/8（週一）走週一版本</td></tr>
+        <tr><td>D 榕園太湖線</td><td>山外車站 13:25（約 17:15 回到山外）</td><td><span class="q">不確定</span>官網沒寫</td><td>2/6–2/8 應該可以</td></tr>
+        <tr><td>E 風獅爺主題</td><td>山外車站，分上午、下午兩趟</td><td>週六</td><td>只有 2/6（初一）</td></tr>
+        <tr><td>F 尋城趣文化小旅行</td><td>金城車站 08:30、13:30</td><td>標示週日<br><span class="q">不確定</span>頁面內文又寫「每日」，兩處說法不一樣</td><td>2/7（初二）</td></tr>
+        <tr><td>G 金門大橋烈嶼線</td><td>金城車站 08:30、13:30</td><td>週六、週日</td><td>2/6、2/7</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card small">
+    <p><b>票價</b> <span class="ok">已核實</span>A～D 線：半日券 250 元、一日券 400 元、二日券 700 元。E、F 線另外有自己的票種，G 線的票價表是圖片，沒有讀到。</p>
+    <p><b>哪裡買</b>：<a href="https://www.kinmendiway.com" target="_blank" rel="noopener">kinmendiway.com</a> 網路購票、7-ELEVEN ibon、全家 FamiPort、金城和山外車站、尚義機場和水頭碼頭的旅遊服務中心；也可以刷悠遊卡、一卡通，或用悠遊付、LINE Pay。</p>
+    <p><b>洽詢</b>：0800-822823（免付費）、金城車站 082-325548、山外車站 082-332814</p>
+    <p><span class="q">不確定</span>官網有「預約車位」的選項，但沒寫是不是一定要預約。過年人多，建議出發前打電話問。</p>
+    <p>👉 預計<b>1 月中下旬</b>再看一次<a href="https://www.taiwantrip.com.tw/" target="_blank" rel="noopener">台灣好行官網</a>和<a href="https://bus.kinmen.gov.tw/" target="_blank" rel="noopener">金門縣公車處</a>，確認 2027 年春節公告。往年都是在過年前幾天才公布。</p>
+  </div>
+
+  <!-- ============ 過年熱鬧嗎 ============ -->
+  <h2 id="fun">🎉 金門過年會不會很冷清？</h2>
+
+  <div class="card" style="border-left:5px solid var(--uni)">
+    <b>結論：不會冷清，但除夕當天比較安靜。</b>金門縣政府每年都會刻意辦春節活動，吸引遊客來「走春」。以 2026 年為例，<b>初一到初三</b>每天都有很多活動，除夕則是很多導覽暫停、展館休館。<br>
+    <span class="q">不確定</span>以下都是 <b>2026 年（馬年）</b>的實際活動，2027 年的活動要等 1 月左右才會公布，但每年的模式差不多，可以參考。
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>你的日期</th><th>2026 年同一天有什麼</th></tr></thead>
+      <tbody>
+        <tr><td><b>2/6 初一</b><br><span class="muted small">最熱鬧</span></td>
+          <td>
+            • <b>金廈春節煙火</b>：晚上 8:00～8:30，在小金門（烈嶼）上林村海濱，可以隔海看廈門。<br>
+            • <b>媽祖平安鹽祭＋新春嘉年華</b>：早上在金城天后宮廣場，有園遊會、闖關、表演，初一到初三每天 9:00～16:00。<br>
+            • <b>舞龍舞獅</b>在金城鎮巡街，<b>金沙鎮</b>有陣頭遊行（初一到初三）。<br>
+            • 瓊林、小徑的<b>穿漢服或軍服走春</b>活動。
+          </td></tr>
+        <tr><td><b>2/7 初二</b></td>
+          <td>
+            • <b>新春農業展</b>（初一到初三）：<br>
+              　－畜產試驗所：可愛動物區、黃牛耕田、射箭、古裝體驗、乳品試吃、青農市集<br>
+              　－農業試驗所：DIY、採菜、騎腳踏車、波斯菊花海<br>
+              　－林務所：森林公園的裝置藝術、多肉植物展<br>
+            • <b>獅山砲操表演</b>、<b>擎天廳</b>接駁公車（初一到初五，除夕休息）。<br>
+            • 小金門有春節遊藝活動。
+          </td></tr>
+        <tr><td><b>2/8 初三</b><br><span class="muted small">回程日</span></td>
+          <td>
+            • 農業展、嘉年華、舞龍舞獅到<b>初三</b>為止，可以安排在上午搭回程班機前去玩。<br>
+            • 2026 年初三的報導寫農業展「兩天來人潮一波波，各項活動熱鬧滾滾」。
+          </td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card small">
+    <ul style="margin:0;padding-left:1.2em">
+      <li><b>適合親子</b>：媽祖嘉年華、畜試所的可愛動物和古裝體驗、金沙戲院的大型氣偶，報導都特別提到「大小朋友」或「全家大小」。</li>
+      <li><b>費用</b>：<span class="q">不確定</span>報導中寫明免費的只有「金城民防坑道導覽」，其他活動的費用都沒寫。</li>
+      <li><b>人潮</b>：<span class="q">不確定</span>我沒有找到春節遊客人數的統計，只有上面那則「人潮一波波」的報導。另外春節很多旅外的金門人會回鄉過年，所以初一到初三應該不至於冷清。</li>
+      <li><b>店家</b>：沒有找到 2026 年店家春節休息的報導。不過網友提到金門店家平常就常臨時休息，想去的店建議先打電話問。</li>
+      <li>👉 <b>1 月中</b>到<a href="https://kinmen.travel/zh-tw/" target="_blank" rel="noopener">金門觀光旅遊網的活動行事曆</a>或<a href="https://www.kmdn.gov.tw/" target="_blank" rel="noopener">金門日報</a>看 2027 年的活動公告。</li>
+    </ul>
+  </div>
+
+  <!-- ============ 不確定 ============ -->
+  <h2 id="unsure">❓ 目前還不確定、要再確認的事</h2>
+  <div class="card unknown">
+    <ul>
+      <li>台灣好行 2027 年春節是否照往例（除夕停駛、初一起正常行駛）。</li>
+      <li>2027 年春節活動的日期和地點（嘉年華、農業展、煙火），預計 1 月中公告。</li>
+      <li>早餐老店（永春、文記等）初一到初三有沒有開，出發前打電話問。</li>
+      <li>機場接送的過路費有沒有另外算。</li>
+    </ul>
+  </div>
+
+  <!-- ============ 來源 ============ -->
+  <h2 id="src">🔗 資料來源</h2>
+  <div class="card small">
+    <ul style="margin:0;padding-left:1.2em">
+      <li><a href="https://www.caa.gov.tw/NewsPublish-Content.aspx?lang=1&nid=2606&a=381&ssd=2025/12/02&sed=2026/12/02&title=&ngid=1" target="_blank" rel="noopener">民航局：116 年春節離島管制航線下週二（12/8）起陸續開放訂位</a>（2026/11/30，開訂、開票時間及管制規定）</li>
+      <li><a href="https://www.kma.gov.tw/FlyInfo/FixedDetails.aspx?menuid=7&id=11&Print=1" target="_blank" rel="noopener">金門航空站：台中→金門固定航班</a>、<a href="https://www.kma.gov.tw/FlyInfo/FixedDetails.aspx?menuid=7&id=12&Print=1" target="_blank" rel="noopener">金門→台中固定航班</a>（2026 年 12 月）</li>
+      <li><a href="https://www.uniair.com.tw/rwd/B2C/booking/ubk_search.aspx" target="_blank" rel="noopener">立榮：訂位購票（一次 4 人、兒童定義）</a>、<a href="https://www.uniair.com.tw/rwd/CMS/service/ticket_rules" target="_blank" rel="noopener">立榮：機票規定（疏運期、兒童及嬰兒證件）</a></li>
+      <li><a href="https://www.mandarin-airlines.com/Content/%E8%A8%82%E4%BD%8D%E6%9C%8D%E5%8B%99-2016100010-28" target="_blank" rel="noopener">華信：訂位服務</a>、<a href="https://www.mandarin-airlines.com/Content/%E6%97%85%E5%AE%A2%E9%A0%88%E7%9F%A5-2016100014-32" target="_blank" rel="noopener">華信：旅客須知</a>、<a href="https://www.mandarin-airlines.com/Content/%E5%B8%B8%E8%A6%8B%E5%95%8F%E9%A1%8C-2016100005-77" target="_blank" rel="noopener">華信：常見問題</a></li>
+      <li><a href="https://www.caa.gov.tw/Article.aspx?a=1906&lang=1" target="_blank" rel="noopener">民航局：國內航線客運班機準點率排名</a>（2025 年全年、2026 年 1–6 月）</li>
+      <li><a href="https://flightglobal.com/safety/crew-lapses-rain-cited-in-2018-taiwan-atr-excursion/134015.article" target="_blank" rel="noopener">FlightGlobal：2018 年華信 ATR 偏出跑道調查報導</a></li>
+      <li><a href="https://udn.com/news/story/7241/6914924" target="_blank" rel="noopener">聯合報：立榮獲 111 年金翔獎國內定期航線組</a></li>
+      <li><a href="https://www.kmdn.gov.tw/1117/1271/1272/583623/" target="_blank" rel="noopener">金門日報：金湖飯店馬年年菜（2026/1/3）</a>、<a href="https://udn.com/news/story/7270/9238862" target="_blank" rel="noopener">聯合報：金湖飯店、光華園年菜（2026/1/1）</a></li>
+      <li><a href="https://www.kinmen.gov.tw/News_Content2.aspx?n=98E3CA7358C89100&sms=BF7D6D478B935644&s=3BD8195F863D1B4E&Create=1" target="_blank" rel="noopener">金門縣政府：金湖飯店金蛇年圍爐宴（2024/12/20）</a>、<a href="https://www.kinmen.gov.tw/News_Content2.aspx?n=98E3CA7358C89100&sms=BF7D6D478B935644&s=5887E3DAE97BE72B" target="_blank" rel="noopener">迎接兔年圍爐宴（2022/11/18）</a></li>
+      <li><a href="https://www.kmdn.gov.tw/1117/1271/1272/584824/" target="_blank" rel="noopener">金門日報：春節觀光活動熱鬧展開（2026/2/16）</a>、<a href="https://www.kmdn.gov.tw/1117/1271/1272/584577/" target="_blank" rel="noopener">水試所新春嘉年華（2026/2/6）</a>、<a href="https://www.kmdn.gov.tw/1117/1271/1273/584885/" target="_blank" rel="noopener">金馬奔騰迎新春（2026/2/19）</a></li>
+      <li><a href="https://travel.udn.com/travel/story/11933/9294249" target="_blank" rel="noopener">聯合報旅遊（金門縣政府廣告）：馬年金門「馬力全開」（2026/2/7）</a></li>
+      <li>金門交通：<a href="https://tw.trip.com/guide/transport/%E9%87%91%E9%96%80%E7%A7%9F%E6%A9%9F%E8%BB%8A.html" target="_blank" rel="noopener">Trip.com：金門租機車</a>、<a href="https://uptogo.com.tw/%E6%B1%BD%E6%A9%9F%E8%BB%8A/%E7%A7%9F%E8%BB%8A/%E9%87%91%E9%96%80%E7%A7%9F%E6%A9%9F%E8%BB%8A%E4%B8%80%E5%A4%A9%E5%A4%9A%E5%B0%91%E9%8C%A2%EF%BC%9F/" target="_blank" rel="noopener">UpToGo：金門租機車</a>、<a href="https://323390.com/?route=main%2Fcar&pid=4" target="_blank" rel="noopener">冠城租車價目</a>、<a href="https://www.kinmendiway.com/tw/lineTicket.php" target="_blank" rel="noopener">台灣好行金門線套票（官方）</a>、<a href="https://tw.trip.com/guide/transport/%E9%87%91%E9%96%80%E4%BA%A4%E9%80%9A.html" target="_blank" rel="noopener">Trip.com：金門交通（公車 12 元）</a>、<a href="https://www.allen319.url.tw/custom_131457.html" target="_blank" rel="noopener">民宿包車報價</a>、<a href="https://activity.liontravel.com/detail/G20004RR-%E9%87%91%E9%96%80-%E5%8C%85%E8%BB%8A%E4%B8%80%E6%97%A5%E9%81%8A-%E8%87%AA%E9%81%B8%E6%99%AF%E9%BB%9E%E7%A7%81%E4%BA%BA%E5%8C%85%E8%BB%8A8%E5%B0%8F%E6%99%82-%E5%84%AA%E6%83%A086%E6%8A%98?Foreign=0" target="_blank" rel="noopener">雄獅：金門包車</a></li>
+      <li>營業時間：<a href="https://lordcat.net/archives/2409" target="_blank" rel="noopener">永春廣東粥</a>、<a href="https://supertaste.tvbs.com.tw/infocard/10298" target="_blank" rel="noopener">文記麵線（食尚玩家）</a>、<a href="https://twpang.com.tw/blog/post/kinmen_min_style_bakery" target="_blank" rel="noopener">沙美閩式燒餅</a>、<a href="https://stancyteacher.tw/3baoja/" target="_blank" rel="noopener">三寶齋燒餅</a>、<a href="https://tenjo.tw/biaoji-eatery/" target="_blank" rel="noopener">標記小吃店遊記</a></li>
+      <li>必吃必買：<a href="https://supertaste.tvbs.com.tw/food/356807" target="_blank" rel="noopener">食尚玩家：金門美食</a>、<a href="https://www.welcometw.com/%E9%87%91%E9%96%80%E7%BE%8E%E9%A3%9F%E6%8E%A8%E8%96%A6/" target="_blank" rel="noopener">好好玩：金門美食</a>、<a href="https://tenjo.tw/biaoji-eatery/" target="_blank" rel="noopener">標記小吃店</a>、<a href="https://supertaste.tvbs.com.tw/food/357187" target="_blank" rel="noopener">食尚玩家：金門伴手禮</a>、<a href="https://kimiyo.tw/kinmen-souvenir/" target="_blank" rel="noopener">喵爸喵媽：金門伴手禮</a>、<a href="https://vivianexplore.tw/kinmen-must-buy-souvenirs/" target="_blank" rel="noopener">vivianexplore：金門名產</a></li>
+      <li>預算參考：<a href="https://vivianexplore.tw/kinmen-travel/" target="_blank" rel="noopener">vivianexplore 金門機票價格</a>、<a href="https://tw.trip.com/blog/quemoy-car-renting/" target="_blank" rel="noopener">Trip.com 金門租車</a>、<a href="https://2p4c.tw/travel-taiwan/driving-in-kinmen/" target="_blank" rel="noopener">2p4c 金門租車心得</a>、<a href="https://kinmen.travel/zh-tw/accommodation/details/3890" target="_blank" rel="noopener">藍月民宿房價</a>、<a href="https://kinmen.travel/zh-tw/accommodation/details/3761" target="_blank" rel="noopener">愛琴海民宿房價</a>、<a href="https://uptogo.com.tw/汽機車/台中機場停車費1天多少錢？/" target="_blank" rel="noopener">台中機場停車費</a>、<a href="https://uptogo.com.tw/旅遊/金門計程車貴嗎？/" target="_blank" rel="noopener">金門計程車</a></li>
+      <li><a href="https://www.knews.com.tw/news/1CF961D73BC4F7989B100E9D5531C9AA" target="_blank" rel="noopener">知新聞：華信兒童票 6/1 起改為 9 折</a></li>
+      <li><a href="https://www.gokinmentour.com/lunar-new-year-flight-tickets-between-taiwan-and-kinmen-year-116/" target="_blank" rel="noopener">金門 GO：116 年春節臺金機票 12/9 開放訂位</a></li>
+      <li><a href="https://www.kinmen.gov.tw/News_Content.aspx?n=1BC6B0D9638A6EE2&sms=A2C62D68901B977C&s=1CFA8934792C2DDF&Create=1" target="_blank" rel="noopener">金門縣：113 年度春節期間調整公車班次（台灣好行除夕停駛）</a></li>
+      <li><a href="https://www.taiwantrip.com.tw/Frontend/Route/Select" target="_blank" rel="noopener">台灣好行：金門路線、時刻及票價</a></li>
+    </ul>
+    <p class="muted" style="margin-bottom:0">本頁只整理公開資料，實際內容請以航空公司及官方公告為準。</p>
+  </div>
+  </section>
+  <section id="tab-arch" class="tabpane" hidden>
+  <div class="card small" style="margin-top:16px;background:#c9c2ff">📦 <b>封存區</b>：已經完成的部分（搶票、航班比較、航空公司評價）放在這裡，留著備查。</div>
+  <!-- ============ 關鍵時間 ============ -->
+  <h2 id="key">⏰ 關鍵時間</h2>
+
+  <div class="timeline">
+    <div class="tl hot">
+      <div class="w">開放訂位</div>
+      <div class="d">12/9（三）</div>
+      <div class="t">18:00</div>
+      <div class="w">電話只收 18:00–19:00；官網、APP、超商也能訂</div>
+    </div>
+    <div class="tl hot">
+      <div class="w">開票（付款）截止</div>
+      <div class="d">12/11（五）</div>
+      <div class="t">16:00 前</div>
+      <div class="w">沒付款，訂位會被取消</div>
+    </div>
+    <div class="tl">
+      <div class="w">出發</div>
+      <div class="d">2/6（六）</div>
+      <div class="t">初一</div>
+      <div class="w">2/8（一）初三回程</div>
+    </div>
+  </div>
+  <p class="small"><span class="ok">已核實</span>上面的時間來自民航局 2026/11/30 的新聞稿。</p>
+
+  <div class="days">
+    <div class="day go"><b>2/6 六</b><span>初一・去程</span></div>
+    <div class="day"><b>2/7 日</b><span>初二</span></div>
+    <div class="day back"><b>2/8 一</b><span>初三・回程</span></div>
+  </div>
+
+  <div class="card big-warn">
+    <b>春節機票的特別規定</b> <span class="ok">已核實</span>
+    <ul style="margin:6px 0;padding-left:1.2em">
+      <li>去程 2/6 和回程 2/8 都在管制期間內，機票<b>只能搭當天、當班次</b>，錯過就作廢。</li>
+      <li>退票手續費：出發 7 天前退收 <b>10%</b>，1–6 天前收 <b>20%</b>，當天收 <b>30%</b>。一定要在起飛前辦理。</li>
+      <li>民航局呼籲<b>不要重複訂位</b>。用不到的位子請盡早取消。</li>
+    </ul>
+  </div>
+
+  <!-- ============ 搶票準備 ============ -->
+  <h2 id="prep">📋 搶票前要準備好的東西</h2>
+  <p class="muted small">打勾會自動記在這台電腦的瀏覽器裡，下次打開還在。</p>
+
+  <div class="card big-warn">
+    <b>官網一次最多只能訂 4 人</b> <span class="ok">已核實</span><br>
+    立榮：「一次最多僅能受理四人完成訂位購票交易（含兒童），若您欲訂購的人數超過四人，請分次交易」。<br>
+    華信：「每次僅能受理 4 位佔位旅客訂位購票交易」。<br>
+    <p style="margin-top:8px">👉 <b>你們剛好 4 個人，一次就能把全家訂在同一班</b>，不用分批。建議兩個大人分工：一人搶<b>去程</b>（例如立榮），另一人同時搶<b>回程</b>（例如華信），兩邊各訂 4 人。第一班搶不到時要改訂哪一班，事先講好。</p>
+  </div>
+
+  <div class="card" style="border-left:5px solid var(--red)">
+    <h3 style="margin-top:0">🎯 12/9 18:00 搶票順序（4 人同一班）</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>順序</th><th>去程 2/6（初一）</th><th>回程 2/8（初三）</th></tr></thead>
+        <tbody>
+          <tr><td><span class="ord">1</span></td><td><b>10:15</b> → 11:20　華信 AE763 <span class="small muted">（2/6 官網顯示的時間）</span></td><td><b>18:45</b> → 19:40　華信 AE770 🛫大飛機</td></tr>
+          <tr><td><span class="ord">2</span></td><td><b>11:25</b> → 12:30　立榮 B78957</td><td><b>18:20</b> → 19:20　立榮 B78960</td></tr>
+          <tr><td><span class="ord">3</span></td><td><b>08:30</b> → 09:35　華信 AE771</td><td><b>16:05</b> → 17:05　立榮 B78962</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">👉 <b>分工</b>：一個人負責去程，另一個人負責回程。兩人都<b>先開好華信和立榮兩個官網</b>，1 號搶不到時，馬上換另一家的網頁訂下一個。<br>
+    ⚠ 班次和時間是依 2026 年 12 月的班表，2 月可能會微調，開賣時以官網顯示的為準。</p>
+  </div>
+
+  <div class="card">
+    <h3>A. 每位家人的資料（先抄好，訂位時直接複製貼上）</h3>
+    <ul class="check" data-group="a">
+      <li><input type="checkbox" id="a1"><label for="a1"><b>姓名</b>：要跟身分證上的字<b>一模一樣</b>。<span class="ok">已核實</span>華信寫明「完成網路訂位付款購票手續後即不得更改旅客姓名及證號」，打錯就要重新買，原來的票只能付手續費退掉。</label></li>
+      <li><input type="checkbox" id="a2"><label for="a2"><b>身分證字號</b>（每個人都要，包括小孩）</label></li>
+      <li><input type="checkbox" id="a3"><label for="a3"><b>出生年月日</b>：用來確認小孩在<b>出發當天（2/6）</b>的年齡，決定買兒童票還是嬰兒票。<span class="q">不確定</span>訂位頁面是否一定要填生日，官網沒寫。</label></li>
+      <li><input type="checkbox" id="a4"><label for="a4"><b>聯絡人手機</b>（班機異動時會用到）</label></li>
+    </ul>
+
+    <h3>B. 小孩的票種 <span class="ok">已核實</span></h3>
+    <div class="tablewrap" style="margin:6px 0">
+      <table>
+        <tr><th>出發當天的年齡</th><th>票種</th><th>票價</th><th>注意</th></tr>
+        <tr><td>未滿 2 歲</td><td>嬰兒票（不佔位）</td><td>免費</td><td>1 位大人最多只能抱 1 位嬰兒</td></tr>
+        <tr><td>滿 2 歲～未滿 12 歲</td><td>兒童票</td><td>全票的 9 折</td><td>華信從 2026/6/1 起由 75 折改成 9 折</td></tr>
+        <tr><td>12 歲以上</td><td>全票</td><td>全額</td><td></td></tr>
+      </table>
+    </div>
+
+    <h3>C. 帳號與付款</h3>
+    <ul class="check" data-group="c">
+      <li><input type="checkbox" id="c1"><label for="c1"><b>12/9 前</b>先註冊好<a href="https://www.uniair.com.tw/" target="_blank" rel="noopener">立榮</a>和<a href="https://www.mandarin-airlines.com/" target="_blank" rel="noopener">華信</a>的會員，確認登入沒問題。<span class="q">不確定</span>會員資料能不能預存同行旅客，官網沒寫。</label></li>
+      <li><input type="checkbox" id="c2"><label for="c2"><b>信用卡</b>：華信收 VISA、MasterCard、JCB，也可以用 LINE Pay。先確認卡片的額度夠付全家來回。<span class="q">不確定</span>立榮的付款方式，這次讀到的官網頁面上沒寫。</label></li>
+      <li><input type="checkbox" id="c3"><label for="c3"><b>備案</b>：華信可以在 ibon 或 FamiPort 用現金付款，也有「訂位延遲付款」。不過一樣要在 <b>12/11 16:00 前</b>付完。</label></li>
+      <li><input type="checkbox" id="c4"><label for="c4"><b>當天</b>提早開好兩家官網和 APP，電話號碼也先存好（見下方）。網路很塞時，電話是另一條路。</label></li>
+    </ul>
+
+    <h3>D. 開票及搭機時要帶的證件 <span class="ok">已核實</span></h3>
+    <ul class="check" data-group="d">
+      <li><input type="checkbox" id="d1"><label for="d1"><b>大人</b>：身分證<b>正本</b>。</label></li>
+      <li><input type="checkbox" id="d2"><label for="d2"><b>兒童、嬰兒</b>：<b>戶口名簿</b>或<b>健保卡</b>（也可以用護照）。立榮規定兒童票要出示<b>正本</b>。華信規定未滿 14 歲、沒有附照片證件的小孩，可以用戶口名簿影本或健保卡。最保險的做法是帶<b>戶口名簿正本加上每個小孩的健保卡</b>。</label></li>
+      <li><input type="checkbox" id="d3"><label for="d3">華信規定班機起飛前 <b>30 分鐘</b>要完成報到。春節人多，建議提早 1 小時到機場。</label></li>
+    </ul>
+
+    <h3>E. 客服電話（電話訂位只收 12/9 18:00–19:00）<span class="ok">已核實</span></h3>
+    <p>立榮（國內線）：<b>02-2508-6999</b>　｜　華信：<b>02-412-8008</b></p>
+  </div>
+
+  <div class="card">
+    <h3>📝 家人資料草稿（可以直接在這裡打字，只存在這台電腦）</h3>
+    <p class="small muted">提醒：身分證字號是個資，在公用電腦上不要使用這個表格。</p>
+    <div class="tablewrap">
+      <table id="fam">
+        <thead><tr><th>#</th><th>姓名（同證件）</th><th>身分證字號</th><th>生日</th><th>票種</th><th>由誰訂</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p><button id="addrow" type="button">＋ 新增一位</button> <button id="clearfam" type="button">清空</button></p>
+  </div>
+
+  <!-- ============ 航班 ============ -->
+  <h2 id="flights">✈ 台中 ⇄ 金門 航班</h2>
+  <p><span class="ok">已核實</span>以下是金門航空站公告的 <b>2026 年 12 月</b>班表，每天都有，單程約 1 小時。<br>
+     <span class="q">不確定</span>2 月的班表還沒有公布。冬季班表通常會用到 3 月底，所以時間應該差不多，但不能保證。春節加班機也還沒有台中線的明細。</p>
+  <p class="small"><span class="ord">1</span> 數字是你的搶票順序（標黃色）　｜　<span class="jet">🛫 大飛機</span> 藍框是噴射客機，比較不容易暈　｜　<span class="tag uni">立榮</span> <span class="tag mda">華信</span></p>
+
+  <div class="flights">
+    <div class="card">
+      <h3 style="margin-top:0">去程　台中 → 金門（2/6 初一）</h3>
+      <ul class="fl">
+        <li><span class="tm">07:00</span><span class="ar">→ 08:05</span><span class="tag mda">華信</span><span class="no2">AE761</span></li>
+        <li><span class="tm">07:10</span><span class="ar">→ 08:15</span><span class="tag uni">立榮</span><span class="no2">B78951</span></li>
+        <li><span class="tm">07:50</span><span class="ar">→ 08:55</span><span class="tag uni">立榮</span><span class="no2">B78955</span></li>
+        <li class="pick"><span class="tm">08:30</span><span class="ar">→ 09:35</span><span class="tag mda">華信</span><span class="no2"><span class="ord">3</span> AE771</span></li>
+        <li class="pick"><span class="tm">10:15</span><span class="ar">→ 11:20</span><span class="tag mda">華信</span><span class="no2"><span class="ord">1</span> AE763</span></li>
+        <li class="pick"><span class="tm">11:25</span><span class="ar">→ 12:30</span><span class="tag uni">立榮</span><span class="no2"><span class="ord">2</span> B78957</span></li>
+        <li><span class="tm">11:45</span><span class="ar">→ 12:50</span><span class="tag mda">華信</span><span class="no2">AE765</span></li>
+        <li><span class="tm">13:10</span><span class="ar">→ 14:15</span><span class="tag uni">立榮</span><span class="no2">B78959</span></li>
+        <li><span class="tm">13:35</span><span class="ar">→ 14:40</span><span class="tag mda">華信</span><span class="no2">AE767</span></li>
+        <li><span class="tm">14:25</span><span class="ar">→ 15:30</span><span class="tag uni">立榮</span><span class="no2">B78961</span></li>
+        <li class="bigjet"><span class="tm">16:50</span><span class="ar">→ 17:45</span><span class="tag mda">華信</span><span class="jet">🛫 大飛機</span><span class="no2">AE769</span></li>
+        <li><span class="tm">17:25</span><span class="ar">→ 18:30</span><span class="tag uni">立榮</span><span class="no2">B78965</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">回程　金門 → 台中（2/8 初三）</h3>
+      <ul class="fl">
+        <li><span class="tm">08:50</span><span class="ar">→ 09:50</span><span class="tag uni">立榮</span><span class="no2">B78952</span></li>
+        <li><span class="tm">09:10</span><span class="ar">→ 10:10</span><span class="tag mda">華信</span><span class="no2">AE762</span></li>
+        <li><span class="tm">09:45</span><span class="ar">→ 10:45</span><span class="tag uni">立榮</span><span class="no2">B78956</span></li>
+        <li><span class="tm">10:10</span><span class="ar">→ 11:10</span><span class="tag mda">華信</span><span class="no2">AE772</span></li>
+        <li><span class="tm">12:00</span><span class="ar">→ 13:00</span><span class="tag mda">華信</span><span class="no2">AE764</span></li>
+        <li><span class="tm">13:15</span><span class="ar">→ 14:15</span><span class="tag uni">立榮</span><span class="no2">B78958</span></li>
+        <li><span class="tm">13:30</span><span class="ar">→ 14:30</span><span class="tag mda">華信</span><span class="no2">AE766</span></li>
+        <li><span class="tm">15:20</span><span class="ar">→ 16:20</span><span class="tag mda">華信</span><span class="no2">AE768</span></li>
+        <li class="pick"><span class="tm">16:05</span><span class="ar">→ 17:05</span><span class="tag uni">立榮</span><span class="no2"><span class="ord">3</span> B78962</span></li>
+        <li class="pick"><span class="tm">18:20</span><span class="ar">→ 19:20</span><span class="tag uni">立榮</span><span class="no2"><span class="ord">2</span> B78960</span></li>
+        <li class="bigjet pick"><span class="tm">18:45</span><span class="ar">→ 19:40</span><span class="tag mda">華信</span><span class="jet">🛫 大飛機</span><span class="no2"><span class="ord">1</span> AE770</span></li>
+        <li><span class="tm">19:45</span><span class="ar">→ 20:45</span><span class="tag uni">立榮</span><span class="no2">B78966</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="card small">
+    <ul style="margin:0;padding-left:1.2em">
+      <li>大部分班次是 70 人座的 ATR72 螺旋槳機。只有 AE769（737-800）和 AE770 是大飛機（AE770 在 12 月班表是 A321neo，2/8 官網顯示是 737-800），座位多，全家比較容易一起訂到。</li>
+      <li><b>會暈機的人</b>：大飛機比較重、飛得比較高，一般來說比小螺旋槳機穩、晃動比較少。但這不是保證，天氣不好時一樣會晃。航空公司也可能臨時換機型，訂位時看一下畫面上顯示的機型。不論搭哪一種，選<b>機翼附近的座位</b>都最穩。容易暈的人可以事先吃暈機藥。</li>
+      <li><span class="q">不確定</span>大飛機的時間比較晚：去程 AE769 16:50 起飛，到金門已經接近傍晚；回程 AE770 18:45 起飛。這是依 12 月的班表，2 月是否還是由大飛機飛這兩班，要訂位時才能確認。</li>
+      <li><b>你的搶票順序</b>：<br>
+        　· 去程：1. AE763（10:15，華信）→ 2. B78957（11:25，立榮）→ 3. AE771（08:30，華信）<br>
+        　· 回程：1. AE770（18:45，華信，大飛機）→ 2. B78960（18:20，立榮）→ 3. B78962（16:05，立榮）</li>
+      <li>金門冬春兩季容易起霧，可能延誤。回程後不要馬上排重要行程。</li>
+    </ul>
+  </div>
+
+  <!-- ============ 評價 ============ -->
+  <h2 id="review">⭐ 立榮 vs 華信 評價</h2>
+
+  <div class="card" style="border-left:5px solid var(--uni)">
+    <b>一句話結論：</b>想要<b>準時</b>，選立榮。官方的國內線準點率排名，立榮連續 18 個月都在華信前面。想要<b>大飛機、比較不容易暈</b>，台中線只有華信有。兩家都是正規的大型集團航空公司，安全性都符合民航局的規範。
+  </div>
+
+  <h3>1. 準點率（民航局官方排名）<span class="ok">已核實</span></h3>
+  <p class="small muted">民航局「國籍航空公司國內航線客運班機準點率排名」，排的是三家國內線航空公司（德安航空沒有飛台中－金門）。表上只有名次，沒有百分比。</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>期間</th><th>立榮</th><th>華信</th></tr></thead>
+      <tbody>
+        <tr><td>2025 年 1～12 月</td><td>12 個月都<b>排在華信前面</b>（1 月、11 月是第 1 名，其他月份第 2 名）</td><td>1 月第 2 名，其他 11 個月都是<b>第 3 名（最後一名）</b></td></tr>
+        <tr><td>2026 年 1～6 月</td><td>6 個月都是第 2 名</td><td>6 個月都是第 3 名</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small"><span class="q">不確定</span>這是所有國內航線合計的排名，不是只算台中－金門這條線。兩家實際差幾個百分點也不知道，因為排名表上沒有數字。另外 2022 年的民航局「金翔獎」國內定期航線組由立榮得獎，準點率是得獎項目之一，2023 年以後的得獎結果沒有查到。</p>
+
+  <h3>2. 飛機與乘坐感受</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th></th><th>立榮</th><th>華信</th></tr></thead>
+      <tbody>
+        <tr><td>台中－金門機型</td><td>全部是 ATR72 螺旋槳機（70 人座）</td><td>大多是 ATR72，<b>另有 1 班去程、1 班回程是噴射大飛機</b>（AE769、AE770）</td></tr>
+        <tr><td>網友心得</td><td colspan="2"><span class="q">只是個人意見</span>網路上的說法不太一致。有人覺得立榮比較準時，也有人覺得華信的座位比較寬、降落比較平穩。這些多半是幾年前的個人經驗，不能代表整體。</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">兩家在台中線大多都是飛同一種 ATR72，所以搭起來的感覺其實差不多，真正的差別在於華信有大飛機班次。</p>
+
+  <h3>3. 安全紀錄</h3>
+  <p>兩家都是台灣主要的國內線航空公司（立榮屬於長榮集團，華信屬於華航集團），都受民航局監理。</p>
+  <p class="small"><span class="q">只查到媒體報導</span>華信 2018/8/22 有一架 ATR72（AE788 馬公飛台中）在雨中降落台中時衝出跑道，機上 74 人<b>都沒有受傷</b>。據英文航空媒體 FlightGlobal 報導，調查認定原因是機組員沒有照程序操作。這是一則媒體報導，我沒有讀到飛安會報告的原文。立榮這次沒有查到近年的重大事件，但我也沒有完整查遍兩家所有的紀錄，所以<b>不能拿來說哪一家比較安全</b>。</p>
+
+  <h3>4. 行李額度</h3>
+  <p class="small">華信：經濟艙免費託運行李 <b>10 公斤</b>，隨身行李以 1 件、7 公斤為原則（出自官網的定型化契約範本）。<span class="ok">已核實</span><br>
+  立榮：官網是動態網頁，這次沒有讀到。<span class="q">不確定</span>全家行李多的話，訂位前請到官網確認，或計畫寄行李到金門。</p>
+
+  <h3>5. 我的建議</h3>
+  <ul>
+    <li><b>家裡有人容易暈機</b>：去程考慮 AE769（16:50），回程考慮 AE770（18:45）。代價是去程要到傍晚才抵達。</li>
+    <li><b>比較在意準時</b>：去程搭 B78957（立榮 11:25），回程搭 B78962（立榮 16:05）或 B78960（立榮 18:20）。</li>
+    <li>春節搶票時<b>能訂到哪一家就訂哪一家</b>。兩家的差別遠比不上「有沒有訂到」重要。</li>
+  </ul>
+
+  </section>
+</main>
+<footer class="end">🧧 新年快樂，一路順風！</footer>
+
+<script>
+  // 手機版：表格改成一筆一張卡片
+  function labelTables(){ document.querySelectorAll('table').forEach(t=>{
+    const hr=[...t.querySelectorAll('tr')].find(r=>r.querySelector('th'));
+    if(!hr) return;
+    hr.classList.add('hrow');
+    const heads=[...hr.children].map(th=>th.textContent.trim());
+    t.classList.add('stack');
+    t.querySelectorAll('tr').forEach(r=>{
+      if(r===hr || r.querySelector('[colspan]')) return;
+      [...r.children].forEach((c,k)=>{ if(k>0 && heads[k]) c.dataset.label=heads[k]; });
+    });
+  }); }
+
+  // 倒數天數
+  (function(){const d=Math.ceil((new Date(2027,1,6)-new Date())/864e5);
+    document.getElementById('countdown').textContent = d>0 ? '距離出發 '+d+' 天' : (d===0?'今天出發！':'旅途愉快');})();
+
+  // 頁籤切換
+  function showTab(t){
+    document.body.dataset.tab=t;
+    document.querySelectorAll('.tabpane').forEach(s=>s.hidden = s.id!=='tab-'+t);
+    document.querySelectorAll('.links').forEach(l=>l.hidden = l.dataset.for!==t);
+    document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on', b.dataset.tab===t));
+    localStorage.setItem('kinmen2027-tab', t);
+  }
+  document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{showTab(b.dataset.tab);window.scrollTo(0,0);}));
+  function tabOf(id){const el=document.getElementById(id);const pane=el&&el.closest('.tabpane');return pane?pane.id.replace('tab-',''):null;}
+  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+    const id=a.getAttribute('href').slice(1); const t=tabOf(id);
+    if(t){e.preventDefault(); showTab(t); document.getElementById(id).scrollIntoView({behavior:'smooth'}); history.replaceState(null,'','#'+id);}
+  }));
+  showTab((location.hash && tabOf(location.hash.slice(1))) || localStorage.getItem('kinmen2027-tab') || 'main');
+  if(location.hash && document.getElementById(location.hash.slice(1))) document.getElementById(location.hash.slice(1)).scrollIntoView();
+
+  // 勾選清單：存在本機瀏覽器
+  const KEY='kinmen2027-check';
+  const saved=JSON.parse(localStorage.getItem(KEY)||'{}');
+  document.querySelectorAll('.check input').forEach(cb=>{
+    cb.checked=!!saved[cb.id];
+    cb.addEventListener('change',()=>{saved[cb.id]=cb.checked;localStorage.setItem(KEY,JSON.stringify(saved));});
+  });
+
+  // 家人資料草稿：存在本機瀏覽器
+  const FKEY='kinmen2027-family';
+  const tbody=document.querySelector('#fam tbody');
+  const cols=['name','id','bday','type','who'];
+  let fam=JSON.parse(localStorage.getItem(FKEY)||'null')||[{},{},{},{}];
+  function save(){localStorage.setItem(FKEY,JSON.stringify(fam));}
+  function render(){
+    tbody.innerHTML='';
+    fam.forEach((r,i)=>{
+      const tr=document.createElement('tr');
+      tr.innerHTML='<td>'+(i+1)+'</td>';
+      cols.forEach(c=>{
+        const td=document.createElement('td');
+        let el;
+        if(c==='type'){
+          el=document.createElement('select');
+          ['','全票','兒童票(2-11歲)','嬰兒(未滿2歲)'].forEach(o=>{const op=document.createElement('option');op.textContent=o;el.appendChild(op);});
+        }else{
+          el=document.createElement('input');
+          el.type=c==='bday'?'date':'text';
+          el.style.width='100%';
+          if(c==='who') el.placeholder='例：爸爸手機';
+        }
+        el.value=r[c]||'';
+        el.addEventListener('input',()=>{fam[i][c]=el.value;save();});
+        td.appendChild(el);tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+    labelTables();
+  }
+  document.getElementById('addrow').onclick=()=>{fam.push({});save();render();};
+  document.getElementById('clearfam').onclick=()=>{if(confirm('確定清空家人資料？')){fam=[{},{},{},{}];save();render();}};
+  render();
+  labelTables();
+</script>
+</body>
+</html>
