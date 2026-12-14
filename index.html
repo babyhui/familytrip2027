@@ -121,6 +121,7 @@
   .tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
   nav a{border:2px solid var(--ink);font-weight:700;transition:transform .1s,box-shadow .1s}
   nav a:hover{background:var(--yellow);box-shadow:2px 2px 0 var(--ink);transform:translate(-1px,-1px)}
+  nav a.on{background:var(--yellow);box-shadow:2px 2px 0 var(--ink);transform:translate(-1px,-1px)}
   h2{font-size:1.75rem;font-weight:900;text-align:center;margin:60px 0 16px;line-height:1.3}
   h2::before{content:"KINMEN 2027";display:block;width:max-content;margin:0 auto 4px;font-size:.62rem;letter-spacing:.14em;border-bottom:2px solid var(--ink);font-weight:900}
   h3{font-weight:900}
@@ -214,7 +215,7 @@
 </style>
 </head>
 <body data-tab="main">
-<div class="ticker" aria-hidden="true"><div class="track">　✈ 2/6 初一出發！　🎫 機票已付款：AE763 去・AE770 回　🚐 機場接送比價中　🏠 下一步：訂住宿　🥟 貢糖・菜刀・高粱酒　🎆 初一晚上烈嶼煙火　　✈ 2/6 初一出發！　🎫 機票已付款：AE763 去・AE770 回　🚐 機場接送比價中　🏠 下一步：訂住宿　🥟 貢糖・菜刀・高粱酒　🎆 初一晚上烈嶼煙火　</div></div>
+<div class="ticker" aria-hidden="true"><div class="track">　✈ 2/6 初一出發！　🎫 機票已付款：AE763 去・AE770 回　🚐 機場接送已訂：2/6 07:30 家門口接　🏠 下一步：訂住宿　🥟 貢糖・菜刀・高粱酒　🎆 初一晚上烈嶼煙火　　✈ 2/6 初一出發！　🎫 機票已付款：AE763 去・AE770 回　🚐 機場接送已訂：2/6 07:30 家門口接🏠 下一步：訂住宿　🥟 貢糖・菜刀・高粱酒　🎆 初一晚上烈嶼煙火　</div></div>
 <header class="hero">
   <span class="deco" style="left:4%;top:18%">✈️</span>
   <span class="deco" style="right:5%;top:14%">🏮</span>
@@ -268,7 +269,7 @@
     <h3 style="margin-top:0">📌 我的進度 <span class="small muted">（打勾會記在這台電腦）</span></h3>
     <ul class="check" data-group="prog">
       <li><input type="checkbox" id="p1"><label for="p1"><b>① 訂機票</b> <span class="ok">✅ 已完成・已付款</span><br>去程 <b>AE763</b> 2/6 10:15 → 11:20；回程 <b>AE770</b> 2/8 18:45 → 19:40（大飛機）。華信，4 人，共 <b>17,852 元</b>。</label></li>
-      <li><input type="checkbox" id="p2"><label for="p2"><b>② 預約機場接送</b> <span class="q">比價中</span>：去程 <b>2/6 08:00</b> 家樓下接，回程 <b>2/8 19:40</b> 機場接（填航班 AE770）。回程已先在 Jiayun 訂一筆，<b>2/7 19:40 前</b>可以免費取消。</label></li>
+      <li><input type="checkbox" id="p2"><label for="p2"><b>② 預約機場接送</b> <span class="ok">✅ 已預約</span>：司機鄒政佑（0936-533471），賓士 Vito Tourer 9 人座，來回 <b>3,000 元</b>，要幫忙代購 <b>4 條菸</b>。去程 <b>2/6 07:30</b> 到家接；回程 <b>2/8 20:00</b> 台中機場接，司機<b>免費等 90 分鐘</b>。</label></li>
       <li><input type="checkbox" id="p3"><label for="p3"><b>③ 訂住宿</b>（2/6、2/7 兩晚，4 人）：建議住金城。訂之前確認標價是一晚還是兩晚、能不能住 4 人、有沒有含早餐。</label></li>
       <li><input type="checkbox" id="p4"><label for="p4"><b>④ 安排行程</b>：1 月中查 2027 年的春節活動和台灣好行公告，預約金門當地的交通（機車、包車或計程車）。</label></li>
     </ul>
@@ -315,7 +316,7 @@
       <thead><tr><th>日期</th><th>安排</th></tr></thead>
       <tbody>
         <tr><td><b>2/6（六）初一</b><br><span class="small muted">去程</span></td><td>
-          • <b>08:00</b> 接送到家樓下，搭 <b>AE763（10:15 → 11:20）</b>。<br>
+          • <b>07:30</b> 機場接送到家接，搭 <b>AE763（10:15 → 11:20）</b>。<br>
           • <b>11:20 抵達</b> → 約 11:40 出機場 → 搭計程車到金城，大約 15～20 分鐘（估計）。<br>
           • 先到民宿<b>寄放行李</b>（入住通常是下午，請先問民宿能不能寄放）。<br>
           • <b>約 12:00 吃午餐</b>：老店早餐（文記到 13:00、永春到 13:30）有點趕，也可以留到初二、初三早上再吃。<br>
@@ -327,7 +328,8 @@
           • 不騎車的話，這天最適合<b>包車</b>。</td></tr>
         <tr><td><b>2/8（一）初三</b><br><span class="small muted">回程</span></td><td>
           • 早上在金城吃早餐、<b>買伴手禮</b>。嘉年華和農業展往年辦到初三。<br>
-          • 搭 <b>AE770（18:45 → 19:40，大飛機）</b>回台中。下午還能多逛一下。</td></tr>
+          • 搭 <b>AE770（18:45 → 19:40，大飛機）</b>回台中。下午還能多逛一下。<br>
+          • <b>20:00</b> 機場接送在台中機場接，送回家（司機免費等 90 分鐘）。<b>別忘了 4 條菸</b>。</td></tr>
       </tbody>
     </table>
   </div>
@@ -480,31 +482,26 @@
 
   <h3>① 彰化 ⇄ 台中清泉崗機場接送</h3>
   <div class="card small" style="border-left:5px solid var(--uni)">
-    <p><b>目前狀態</b>：<span class="q">比價中</span>。回程已先在 Jiayun 訂一筆，<b>2/7 19:40 前</b>可以免費取消，比完價再決定要不要換。</p>
+    <p><b>目前狀態</b>：<span class="ok">✅ 已預約</span></p>
     <div class="tablewrap" style="margin:6px 0">
       <table>
-        <thead><tr><th>選項</th><th>單程</th><th>說明</th></tr></thead>
         <tbody>
-          <tr><td><b>Jiayun</b>（平台）</td><td><b>1,875</b></td><td>5 人座轎車，評價 4.9 分（20 則），免費等候 90 分鐘</td></tr>
-          <tr><td>LongPingAn（平台）</td><td>2,550</td><td>同一個平台上的其他業者</td></tr>
-          <tr><td>Autolease（平台）</td><td>2,650</td><td>同一個平台上的其他業者</td></tr>
-          <tr><td>8～9 人座</td><td>2,500</td><td>過年價格，最多放 8 件 28 吋行李</td></tr>
+          <tr><td><b>司機</b></td><td>鄒政佑　<a href="tel:0936533471"><b>0936-533471</b></a></td></tr>
+          <tr><td><b>車型</b></td><td>賓士 Mercedes-Benz Vito Tourer（9 人座豪華商旅），行李空間很夠</td></tr>
+          <tr><td><b>費用</b></td><td>來回 <b>3,000 元</b></td></tr>
+          <tr><td><b>約定</b></td><td>幫忙代購 <b>4 條菸</b>，回程帶回來</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="muted">比價時可以問：過路費有沒有含、班機延誤要不要加錢、行李放不放得下、能不能先付訂金。</p>
-    <p><b>行李（Jiayun）</b>：上限是 3 件 24 吋（或 2 件 26 吋、1 件 28 吋）。你們 4 個 20 吋（或 3 個 20 吋加 1 個行李袋）的總體積比較小，應該放得下。</p>
     <div class="tablewrap" style="margin:6px 0">
       <table>
-        <thead><tr><th></th><th>接送時間</th><th>說明</th></tr></thead>
+        <thead><tr><th></th><th>時間・地點</th><th>航班</th><th>說明</th></tr></thead>
         <tbody>
-          <tr><td><b>去程 2/6</b></td><td><b>08:00</b> 家樓下</td><td>導航約 35～38 分鐘（走國道 3 號，有收費路段），約 08:35～08:50 到機場。10:15 起飛，09:45 前要報到。免費取消期限約 2/5 08:00。</td></tr>
-          <tr><td><b>回程 2/8</b></td><td><b>19:40</b> 台中機場</td><td>AE770 19:40 降落，出航廈約 15～25 分鐘，約 20:40～20:50 到家。<b>2/7 19:40 前</b>可以免費取消。</td></tr>
+          <tr><td><b>🛫 送機 2/6（六）</b></td><td><b>07:30</b> 到家接</td><td><b>AE763</b><br>台中 10:15 → 金門 11:20</td><td>車程約 35～38 分鐘（走國道 3 號），約 08:05～08:10 到機場。09:45 前要報到，時間很充裕。</td></tr>
+          <tr><td><b>🛬 接機 2/8（一）</b></td><td><b>20:00</b> 台中機場接，送回家</td><td><b>AE770</b><br>金門 18:45 → 台中 19:40</td><td>19:40 降落，出航廈約 15～25 分鐘，約 20:40 到家。司機<b>免費等 90 分鐘</b>（到 21:30），航班延誤請打給司機。</td></tr>
         </tbody>
       </table>
-    </div>
-    <p>還要確認的事：<b>過路費</b>有沒有包含；訂單上填航班號碼 <b>AE770</b>，延誤時司機會照實際降落時間來接。</p>
-  </div>
+    </div>  </div>
 
   <h3>② 在金門怎麼移動（不租汽車）</h3>
   <p class="small">以下以<b>方案 B：初一～初三（2/6 週六～2/8 週一）</b>來規劃。</p>
@@ -586,9 +583,9 @@
         <tr><td><b>🏠 住宿</b>（2 晚，4 人房）</td><td>6,000</td><td>12,000</td><td class="small">民宿 4 人房平日約 2,200～3,800 元，春節要再加價。省錢版以每晚 3,000 元計，舒適版以每晚 6,000 元（飯店）計。</td></tr>
         <tr><td><b>🛵 金門交通</b></td><td>3,000</td><td>8,000</td><td class="small">省錢版：機車 2 台 × 3 天，含油錢或充電。舒適版：包車 1 天，加上台灣好行和計程車。</td></tr>
         <tr><td><b>🍜 餐費</b>（約 7 餐）</td><td>6,000</td><td>11,000</td><td class="small">初一 2 餐、初二 3 餐、初三 2 餐。每人每餐約 200～400 元。年夜飯在家吃，不用另外算。</td></tr>
-        <tr><td><b>🚐 彰化 ⇄ 台中機場接送</b>（來回）</td><td>3,750</td><td>5,000</td><td class="small"><span class="q">比價中</span>最便宜 Jiayun 單程 1,875 元，8～9 人座單程 2,500 元，各算 2 趟。</td></tr>
+        <tr><td><b>🚐 彰化 ⇄ 台中機場接送</b>（來回）</td><td>3,000</td><td>3,000</td><td class="small"><span class="ok">已預約</span>賓士 Vito 9 人座，來回 3,000 元。代購的 4 條菸另計。</td></tr>
         <tr><td><b>🎟 門票、雜支</b></td><td>1,000</td><td>3,000</td><td class="small">大部分景點和春節活動免費。另外預留一點計程車費。</td></tr>
-        <tr style="font-weight:800;font-size:1.1rem"><td>合計（不含伴手禮）</td><td>約 37,600</td><td>約 56,900</td><td class="small">平均每人約 9,400～14,200 元</td></tr>
+        <tr style="font-weight:800;font-size:1.1rem"><td>合計（不含伴手禮）</td><td>約 36,850</td><td>約 54,900</td><td class="small">平均每人約 9,200～13,700 元</td></tr>
       </tbody>
     </table>
   </div>
@@ -685,7 +682,8 @@
       <li>台灣好行 2027 年春節是否照往例（除夕停駛、初一起正常行駛）。</li>
       <li>2027 年春節活動的日期和地點（嘉年華、農業展、煙火），預計 1 月中公告。</li>
       <li>早餐老店（永春、文記等）初一到初三有沒有開，出發前打電話問。</li>
-      <li>機場接送的過路費有沒有另外算。</li>
+      <li>機場接送 3,000 元有沒有含過路費，菸錢是另外付還是司機出（跟司機確認）。</li>
+      <li>從金門帶菸回台灣，每人可以帶幾條、要不要託運，購買時問店家。</li>
     </ul>
   </div>
 
@@ -972,6 +970,23 @@
     const id=a.getAttribute('href').slice(1); const t=tabOf(id);
     if(t){e.preventDefault(); showTab(t); document.getElementById(id).scrollIntoView({behavior:'smooth'}); history.replaceState(null,'','#'+id);}
   }));
+  // 滑到哪一區，上面的目錄就亮哪一個
+  function spy(){
+    const box=document.querySelector('.links:not([hidden])'); if(!box) return;
+    const links=[...box.querySelectorAll('a[href^="#"]')];
+    const line=document.querySelector('nav').getBoundingClientRect().bottom+40;
+    let cur=null;
+    links.forEach(a=>{const el=document.getElementById(a.getAttribute('href').slice(1));
+      if(el && el.getBoundingClientRect().top<=line) cur=a;});
+    if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4) cur=links[links.length-1];
+    document.querySelectorAll('nav a.on').forEach(a=>{if(a!==cur) a.classList.remove('on');});
+    if(cur) cur.classList.add('on');
+  }
+  let spyRaf=0;
+  window.addEventListener('scroll',()=>{if(!spyRaf) spyRaf=requestAnimationFrame(()=>{spyRaf=0;spy();});},{passive:true});
+  window.addEventListener('resize',spy);
+  const _showTab=showTab; showTab=t=>{_showTab(t);spy();};
+
   showTab((location.hash && tabOf(location.hash.slice(1))) || localStorage.getItem('kinmen2027-tab') || 'main');
   if(location.hash && document.getElementById(location.hash.slice(1))) document.getElementById(location.hash.slice(1)).scrollIntoView();
 
