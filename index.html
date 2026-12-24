@@ -61,6 +61,8 @@
   .check li:last-child{border-bottom:none}
   .check input{width:20px;height:20px;margin-top:5px;flex:none;accent-color:var(--uni)}
   .check label{flex:1;cursor:pointer}
+  .check li > div{flex:1}
+  .check .st{flex:none;white-space:nowrap;margin-top:2px}
   .check input:checked + label{color:var(--muted);text-decoration:line-through}
   .progress{font-size:.9rem;color:var(--muted)}
 
@@ -282,12 +284,12 @@
   <section id="tab-main" class="tabpane">
   <!-- ============ 進度 ============ -->
   <div class="card" style="border-left:5px solid var(--mda);margin-top:16px">
-    <h3 style="margin-top:0">📌 我的進度 <span class="small muted">（打勾會記在這台電腦）</span></h3>
+    <h3 style="margin-top:0">📌 我的進度</h3>
     <ul class="check" data-group="prog">
-      <li><input type="checkbox" id="p1"><label for="p1"><b>① 訂機票</b> <span class="ok">✅ 已完成・已付款</span><br>去程 <b>AE763</b> 2/6 10:15 → 11:20；回程 <b>AE770</b> 2/8 18:45 → 19:40（大飛機）。華信，4 人，共 <b>17,852 元</b>。</label></li>
-      <li><input type="checkbox" id="p2"><label for="p2"><b>② 預約機場接送</b> <span class="ok">✅ 已預約</span>：司機鄒政佑（0936-533471），賓士 Vito Tourer 9 人座，來回 <b>3,000 元</b>，要幫忙代購 <b>4 條菸</b>。去程 <b>2/6 07:30</b> 到家接；回程 <b>2/8 20:00</b> 台中機場接，司機<b>免費等 90 分鐘</b>。</label></li>
-      <li><input type="checkbox" id="p3"><label for="p3"><b>③ 訂住宿</b>（2/6、2/7 兩晚，4 人）<span class="ok">✅ 已訂</span>：<b>飛鳥集行館</b>（金寧湖下），LINE 訂 <b>7,200 元</b>（2 晚）。3 樓，2 張單人床＋1 張加大雙人床，自助入住，見<a href="#stay">住宿</a>。<br>還要確認：有沒有早餐、初一中午能不能先寄放行李。</label></li>
-      <li><input type="checkbox" id="p4"><label for="p4"><b>④ 安排行程</b>：1 月中查 2027 年的春節活動和台灣好行公告，預約金門當地的交通。<br>🛵 機車：請<b>飛鳥集行館代租</b> 2 台（迪爵 450 元、活力 400 元／24 小時，過年加收 1 成），<span class="q">還沒下訂</span>，見<a href="#traffic">交通</a>。</label></li>
+      <li><span class="ok st">✅ 已完成</span><div><b>① 訂機票</b>（已付款）<br>去程 <b>AE763</b> 2/6 10:15 → 11:20；回程 <b>AE770</b> 2/8 18:45 → 19:40（大飛機）。華信，4 人，共 <b>17,852 元</b>。</div></li>
+      <li><span class="ok st">✅ 已完成</span><div><b>② 預約機場接送</b>：司機鄒政佑（0936-533471），賓士 Vito Tourer 9 人座，來回 <b>3,000 元</b>，要幫忙代購 <b>4 條菸</b>。去程 <b>2/6 07:30</b> 到家接；回程 <b>2/8 20:00</b> 台中機場接，司機<b>免費等 90 分鐘</b>。</div></li>
+      <li><span class="ok st">✅ 已完成</span><div><b>③ 訂住宿</b>（2/6、2/7 兩晚，4 人）：<b>飛鳥集行館</b>（金寧湖下），LINE 訂 <b>7,200 元</b>（2 晚）。3 樓，2 張單人床＋1 張加大雙人床，自助入住，見<a href="#stay">住宿</a>。<br>還要確認：有沒有早餐、初一中午能不能先寄放行李。</div></li>
+      <li><span class="q st">⏳ 進行中</span><div><b>④ 安排行程</b>：1 月中查 2027 年的春節活動和台灣好行公告，預約金門當地的交通。<br>🛵 機車：請<b>飛鳥集行館代租</b> 2 台（迪爵 450 元、活力 400 元／24 小時，過年加收 1 成），還沒下訂，見<a href="#traffic">交通</a>。</div></li>
     </ul>
   </div>
 
