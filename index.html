@@ -212,10 +212,25 @@
     body[data-tab=arch] table.stack td[data-label]::before{background:#d6d2ff}
     table.stack input,table.stack select{width:100%}
   }
+
+  /* 住宿比較 */
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+  .vs .h{border:2px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:14px 16px;position:relative}
+  .vs .h.a{background:var(--sky)} .vs .h.b{background:#bdebd3}
+  .vs .nm{font-weight:900;font-size:1.15rem;line-height:1.3}
+  .vs .ar{display:inline-block;font-size:.78rem;font-weight:900;background:#fff;border:1.5px solid var(--ink);border-radius:999px;padding:0 8px;margin:4px 0 8px}
+  .vs .pr{font-size:2rem;font-weight:900;line-height:1.1}
+  .vs .pr small{font-size:.9rem}
+  .vs .sub{font-size:.85rem}
+  .vs .left{position:absolute;top:10px;right:12px;font-size:.75rem;font-weight:900;background:var(--pink);border:1.5px solid var(--ink);border-radius:999px;padding:0 8px}
+  table.cmp{table-layout:fixed;width:100%}
+  table.cmp td.win{background:var(--pick);font-weight:700}
+  table.cmp td.win::after{content:" 👍"}
+  @media (max-width:640px){ .vs{grid-template-columns:1fr} }
 </style>
 </head>
 <body data-tab="main">
-<div class="ticker" aria-hidden="true"><div class="track">　✈ 2/6 初一出發！　🎫 機票已付款：AE763 去・AE770 回　🚐 機場接送已訂：2/6 07:30 家門口接　🏠 下一步：訂住宿　🥟 貢糖・菜刀・高粱酒　🎆 初一晚上烈嶼煙火　　✈ 2/6 初一出發！　🎫 機票已付款：AE763 去・AE770 回　🚐 機場接送已訂：2/6 07:30 家門口接🏠 下一步：訂住宿　🥟 貢糖・菜刀・高粱酒　🎆 初一晚上烈嶼煙火　</div></div>
+<div class="ticker" aria-hidden="true"><div class="track">　✈ 2/6 初一出發！　🎫 機票已付款：AE763 去・AE770 回　🚐 機場接送已訂：2/6 07:30 家門口接　🏠 住宿：飛鳥集行館　🥟 貢糖・菜刀・高粱酒　🎆 初一晚上烈嶼煙火　　✈ 2/6 初一出發！　🎫 機票已付款：AE763 去・AE770 回　🚐 機場接送已訂：2/6 07:30 家門口接🏠 住宿：飛鳥集行館　🥟 貢糖・菜刀・高粱酒　🎆 初一晚上烈嶼煙火　</div></div>
 <header class="hero">
   <span class="deco" style="left:4%;top:18%">✈️</span>
   <span class="deco" style="right:5%;top:14%">🏮</span>
@@ -256,6 +271,7 @@
       <a href="#prep">📋 搶票準備</a>
       <a href="#flights">✈ 航班</a>
       <a href="#review">⭐ 航空公司評價</a>
+      <a href="#stay-arch">🏠 住宿比較</a>
     </div>
   </nav>
 
@@ -270,8 +286,8 @@
     <ul class="check" data-group="prog">
       <li><input type="checkbox" id="p1"><label for="p1"><b>① 訂機票</b> <span class="ok">✅ 已完成・已付款</span><br>去程 <b>AE763</b> 2/6 10:15 → 11:20；回程 <b>AE770</b> 2/8 18:45 → 19:40（大飛機）。華信，4 人，共 <b>17,852 元</b>。</label></li>
       <li><input type="checkbox" id="p2"><label for="p2"><b>② 預約機場接送</b> <span class="ok">✅ 已預約</span>：司機鄒政佑（0936-533471），賓士 Vito Tourer 9 人座，來回 <b>3,000 元</b>，要幫忙代購 <b>4 條菸</b>。去程 <b>2/6 07:30</b> 到家接；回程 <b>2/8 20:00</b> 台中機場接，司機<b>免費等 90 分鐘</b>。</label></li>
-      <li><input type="checkbox" id="p3"><label for="p3"><b>③ 訂住宿</b>（2/6、2/7 兩晚，4 人）：建議住金城。訂之前確認標價是一晚還是兩晚、能不能住 4 人、有沒有含早餐。</label></li>
-      <li><input type="checkbox" id="p4"><label for="p4"><b>④ 安排行程</b>：1 月中查 2027 年的春節活動和台灣好行公告，預約金門當地的交通。<br>🛵 機車選定 <a href="https://www.klook.com/zh-TW/activity/7581-kinmen-scooter-rental-kinmen/" target="_blank" rel="noopener">Klook 金門機車租借</a>（2 台，機場或金城取車），<span class="q">還沒下訂</span>。</label></li>
+      <li><input type="checkbox" id="p3"><label for="p3"><b>③ 訂住宿</b>（2/6、2/7 兩晚，4 人）<span class="ok">✅ 已訂</span>：<b>飛鳥集行館</b>（金寧湖下），LINE 訂 <b>7,200 元</b>（2 晚）。3 樓，2 張單人床＋1 張加大雙人床，自助入住，見<a href="#stay">住宿</a>。<br>還要確認：有沒有早餐、初一中午能不能先寄放行李。</label></li>
+      <li><input type="checkbox" id="p4"><label for="p4"><b>④ 安排行程</b>：1 月中查 2027 年的春節活動和台灣好行公告，預約金門當地的交通。<br>🛵 機車：請<b>飛鳥集行館代租</b> 2 台（迪爵 450 元、活力 400 元／24 小時，過年加收 1 成），<span class="q">還沒下訂</span>，見<a href="#traffic">交通</a>。</label></li>
     </ul>
   </div>
 
@@ -317,20 +333,22 @@
       <tbody>
         <tr><td><b>2/6（六）初一</b><br><span class="small muted">去程</span></td><td>
           • <b>07:30</b> 機場接送到家接，搭 <b>AE763（10:15 → 11:20）</b>。<br>
-          • <b>11:20 抵達</b> → 約 11:40 出機場 → 搭計程車到金城，大約 15～20 分鐘（估計）。<br>
-          • 先到民宿<b>寄放行李</b>（入住通常是下午，請先問民宿能不能寄放）。<br>
+          • <b>11:20 抵達</b> → 約 11:40 出機場 → 搭計程車到<b>飛鳥集行館</b>（金寧湖下）。<br>
+          • 在民宿<b>寄放行李、拿機車</b>。自助入住，15:00 後才能進房，中午能不能先寄放行李要先問。<br>
+          • 之後都<b>騎機車</b>，到金城大約 10 分鐘。<br>
           • <b>約 12:00 吃午餐</b>：老店早餐（文記到 13:00、永春到 13:30）有點趕，也可以留到初二、初三早上再吃。<br>
           • 逛<b>金城</b>：天后宮的新春嘉年華（2026 年是 9:00–16:00）、舞龍舞獅、老街、模範街、莒光樓。<br>
-          • 晚上去<b>小金門看春節煙火</b>（2026 年是 20:00–20:30），計程車要<b>先預約來回</b>。</td></tr>
+          • 晚上騎車過金門大橋去<b>小金門看春節煙火</b>（2026 年是 20:00–20:30）。民宿就在橋邊，看完很快就能回房間。</td></tr>
         <tr><td><b>2/7（日）初二</b></td><td>
           • 一早吃廣東粥或燒餅（老店大多下午 1 點就收）。<br>
           • 去<b>金沙</b>一帶：沙美老街、金沙戲院、山后民俗村、獅山砲陣地；或是去新春農業展。<br>
           • 🦁 <b>邊玩邊找風獅爺</b>：用「金沙巡禮」App 集風獅爺，集滿可以換<b>風獅爺積木</b>（見下方）。<br>
           • 🥛 順路去<b>畜產試驗所</b>（金湖）喝<b>過年免費鮮乳</b>、看可愛動物。<br>
-          • 不騎車的話，這天最適合<b>包車</b>。</td></tr>
+          • 下雨不想騎車的話，這天可以改<b>包車</b>（請民宿幫忙叫車）。</td></tr>
         <tr><td><b>2/8（一）初三</b><br><span class="small muted">回程</span></td><td>
-          • 早上在金城吃早餐、<b>買伴手禮</b>。嘉年華和農業展往年辦到初三。<br>
-          • 搭 <b>AE770（18:45 → 19:40，大飛機）</b>回台中。下午還能多逛一下。<br>
+          • <b>11:00 前退房</b>。早上騎車到金城吃早餐、<b>買伴手禮</b>。嘉年華和農業展往年辦到初三。<br>
+          • 還機車後，請民宿幫忙<b>叫計程車去機場</b>，最晚 <b>18:15</b> 報到（還車時間見<a href="#traffic">交通</a>）。<br>
+          • 搭 <b>AE770（18:45 → 19:40，大飛機）</b>回台中。<br>
           • <b>20:00</b> 機場接送在台中機場接，送回家（司機免費等 90 分鐘）。<b>別忘了 4 條菸</b>。</td></tr>
       </tbody>
     </table>
@@ -463,37 +481,24 @@
   <p class="small">💡 伴手禮建議<b>最後一天在金城</b>一次買齊，買完直接放上車，回程去機場剛好。菜刀、高粱酒要託運，<b>4 個人一共 40 公斤的免費託運額度</b>（以華信每人 10 公斤計，立榮的額度不確定），買多的話請注意重量。</p>
 
   <!-- ============ 住宿 ============ -->
-  <h2 id="stay">🏠 住哪一區比較好（不租汽車）</h2>
-  <div class="tablewrap">
-    <table>
-      <thead><tr><th>區域</th><th>推薦度</th><th>原因</th></tr></thead>
-      <tbody>
-        <tr style="background:var(--pick)"><td><b>金城</b>（市區、老街附近）</td><td>⭐⭐⭐ 最推薦</td><td>必吃老店（永春廣東粥、文記、三寶齋等）都在金城，<b>走路就到</b>。初一天后宮的嘉年華也在這裡（2026 年）。台灣好行 A、B、F、G 線從<b>金城車站</b>發車。離金門大橋最近，去小金門看煙火最方便。初三可以直接在這裡買伴手禮。</td></tr>
-        <tr><td><b>金湖</b>（山外、新市一帶）</td><td>⭐⭐ 可以</td><td>是第二大的市區，有店家可以吃飯。離<b>機場最近</b>。台灣好行 C、D、E 線從山外車站發車。缺點是吃早餐、逛金城和看煙火都要搭車。</td></tr>
-        <tr><td><b>金寧</b>（慈湖、下埔下一帶）</td><td>⭐ 有車再考慮</td><td>離金城和金門大橋不遠，風景好。但附近比較鄉下，<b>不租車的話</b>，吃飯和移動都要叫車。</td></tr>
-        <tr><td><b>烈嶼</b>（小金門）</td><td>⭐ 房間很好的話可以</td><td>每天出門都要過金門大橋，大約多花 2,000～2,500 元計程車費（見下方估算）。好處是初一的煙火就在烈嶼。</td></tr>
-        <tr><td><b>金沙</b>（北邊）</td><td>✗ 不推薦</td><td>離金城、機場和大部分活動都遠，不租車的話會花很多時間和計程車錢。</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="card small">
-    <b>如果想住烈嶼（小金門）：計程車費估算</b>
-    <p><span class="ok">已核實</span>金門計程車費率（2024/1/1 起）：起跳 <b>100 元（1 公里）</b>，之後每 200 公尺加 5 元（等於每公里 25 元）。<b>春節期間（除夕前一天到年假結束）全天都照夜間費率，加收 2 成</b>。一台計程車可以坐 4 個人。</p>
+  <h2 id="stay">🏠 住宿：飛鳥集行館</h2>
+
+  <div class="card" style="border-left:5px solid var(--uni);background:#e3f4fb">
+    <h3 style="margin-top:0"><a href="https://www.booking.com/Share-Dv13d5" target="_blank" rel="noopener">飛鳥集行館</a> <span class="ok">✅ 已訂</span></h3>
     <div class="tablewrap" style="margin:6px 0">
       <table>
-        <thead><tr><th>從烈嶼北邊出發到</th><th>估計距離</th><th>估計車資（春節加 2 成後）</th></tr></thead>
         <tbody>
-          <tr><td>金城（老街、金城車站）</td><td>約 12～14 公里</td><td><b>約 450～550 元</b></td></tr>
-          <tr><td>尚義機場</td><td>約 18～20 公里</td><td><b>約 650～750 元</b></td></tr>
-          <tr><td>金沙（沙美、山后）</td><td>約 28～32 公里</td><td><b>約 950～1,150 元</b></td></tr>
+          <tr><td><b>地址</b></td><td><a href="https://maps.app.goo.gl/FLUfc8NHhN1wJQRaA" target="_blank" rel="noopener">金門縣金寧鄉湖埔村湖下 380 之 8 號</a></td></tr>
+          <tr><td><b>日期</b></td><td>2/6（六）入住、2/8（一）退房，2 晚，4 位大人</td></tr>
+          <tr><td><b>價格</b></td><td><b>7,200 元</b>（LINE 訂，2 晚）</td></tr>
+          <tr><td><b>房間</b></td><td>家庭房 50 m²，<b>3 樓</b>，2 張單人床＋1 張加大雙人床，陽台海景、按摩池、浴缸</td></tr>
+          <tr><td><b>入住、退房</b></td><td><b>自助入住</b>，15:00～20:00 入住，11:00 前退房</td></tr>
+          <tr><td><b>民宿服務</b></td><td>可以幫忙<b>叫車</b>、<b>代租機車</b>（價格見<a href="#traffic">交通</a>）</td></tr>
         </tbody>
       </table>
     </div>
-    <p><span class="q">不確定</span>距離是我從地圖估的，不是實際量測，塞車或等候也會加錢。<b>3 天的計程車費，大約比住金城多 2,000～2,500 元</b>（4 人合計）。</p>
-    <p><b>優點</b>：初一晚上的煙火就在烈嶼（2026 年在上林），看完很快就能回房間。<br>
-    <b>省錢方法</b>：15 路「金烈幹線」公車從金城車站開到九宮碼頭，尖峰時段約 30 分鐘一班、離峰約 1 小時一班，每趟 12 元。<span class="q">不確定</span>民宿離公車站多遠、春節班次會不會調整，都要先確認。也可以問民宿有沒有提供接送。</p>
+    <p class="small" style="margin-bottom:0"><b>還要跟民宿確認：</b>有沒有早餐、自助入住怎麼拿鑰匙、<b>初一中午能不能先寄放行李</b>、初三退房後能不能寄放行李到下午。</p>
   </div>
-  <p class="small"><span class="q">不確定</span>以上是依地理位置和本頁查到的資料（店家地址、好行發車站）判斷的，車程都是估計。春節房間很搶手，<b>機票搶到後就馬上訂房</b>。訂房時可以順便問民宿：能不能幫忙載行李、能不能推薦計程車司機。</p>
 
   <!-- ============ 交通 ============ -->
   <h2 id="traffic">🚗 交通規劃</h2>
@@ -525,14 +530,23 @@
   <p class="small">以下以<b>方案 B：初一～初三（2/6 週六～2/8 週一）</b>來規劃。</p>
 
   <div class="card small" style="border-left:5px solid var(--uni)">
-    <p style="margin-top:0"><b>🛵 機車：選定 <a href="https://www.klook.com/zh-TW/activity/7581-kinmen-scooter-rental-kinmen/" target="_blank" rel="noopener">Klook 金門機車租借</a></b> <span class="q">還沒下訂</span></p>
+    <p style="margin-top:0"><b>🛵 機車：請飛鳥集行館代租 2 台</b> <span class="q">還沒下訂</span></p>
+    <div class="tablewrap" style="margin:6px 0">
+      <table>
+        <thead><tr><th>車款</th><th>24 小時</th><th>過年加 1 成</th><th>2 台 × 2 天</th><th>2 台 × 3 天</th></tr></thead>
+        <tbody>
+          <tr><td><b>迪爵</b></td><td>450 元</td><td>495 元</td><td>1,980 元</td><td>2,970 元</td></tr>
+          <tr><td><b>活力</b></td><td>400 元</td><td>440 元</td><td>1,760 元</td><td>2,640 元</td></tr>
+          <tr><td><b>迪爵＋活力各 1 台</b></td><td>850 元</td><td>935 元</td><td>1,870 元</td><td>2,805 元</td></tr>
+        </tbody>
+      </table>
+    </div>
     <ul style="margin:0;padding-left:1.2em">
-      <li><b>數量</b>：2 台，每台載 2 人。</li>
-      <li><b>取車、還車</b>：金門機場或金城市區。建議 2/6 到機場取車，2/8 在機場還車（AE770 18:45 起飛，最晚 18:15 報到，還車要再提早）。</li>
-      <li><b>車型</b>：125cc 機車或電動車，租期以 24 小時計算。有網友說電動車時速不超過 25 公里，要騎金門大橋、往來金城，<b>建議選 125cc</b>。</li>
-      <li><b>駕照</b>：要帶<b>普通重型機車駕照</b>正本（或 A、A1 類國際駕照），騎車的 2 個人都要有。</li>
-      <li><span class="q">不確定</span><b>價格</b>：Klook 網頁沒讀到。網路上說金門租機車一天約 400～600 元，春節可能加價，以下訂時的價格為準。</li>
-      <li><b>行李</b>：4 個行李箱沒辦法放在機車上。2/6 要先叫計程車把行李送到民宿，2/8 也要另外處理，下訂前可以問能不能送車到民宿。</li>
+      <li><b>算幾天</b>：2/6 中午左右拿車。<b>2/8 退房（11:00）時還車</b>，沒超過 48 小時，算 2 天；騎到下午再還，就會算 3 天。超過幾小時要不要算一天，下訂時問民宿。</li>
+      <li><b>行李</b>：在民宿拿車、還車，行李不用上機車。2/6 從機場搭計程車帶行李到民宿；2/8 還車後請民宿叫計程車去機場。</li>
+      <li><b>駕照</b>：騎車的 2 個人都要帶<b>普通重型機車駕照</b>正本。</li>
+      <li><b>下訂時問</b>：有沒有附安全帽、雨衣，油錢怎麼算，有沒有保險。</li>
+      <li>備案：<a href="https://www.klook.com/zh-TW/activity/7581-kinmen-scooter-rental-kinmen/" target="_blank" rel="noopener">Klook 金門機車租借</a>（機場或金城取車）。</li>
     </ul>
   </div>
 
@@ -607,20 +621,20 @@
 
   <div class="tablewrap">
     <table>
-      <thead><tr><th>項目</th><th>省錢版<br><span class="small muted">民宿＋機車</span></th><th>舒適版<br><span class="small muted">飯店＋包車</span></th><th>怎麼算的</th></tr></thead>
+      <thead><tr><th>項目</th><th>省錢版<br><span class="small muted">騎機車</span></th><th>舒適版<br><span class="small muted">包車</span></th><th>怎麼算的</th></tr></thead>
       <tbody>
         <tr><td><b>✈ 機票</b>（4 人來回）</td><td>17,852</td><td>17,852</td><td class="small"><span class="ok">已付款</span>去程 AE763 每人 2,286 元、回程 AE770 每人 2,177 元，共 4 人。</td></tr>
-        <tr><td><b>🏠 住宿</b>（2 晚，4 人房）</td><td>6,000</td><td>12,000</td><td class="small">民宿 4 人房平日約 2,200～3,800 元，春節要再加價。省錢版以每晚 3,000 元計，舒適版以每晚 6,000 元（飯店）計。</td></tr>
-        <tr><td><b>🛵 金門交通</b></td><td>3,000</td><td>8,000</td><td class="small">省錢版：機車 2 台 × 3 天，含油錢或充電。舒適版：包車 1 天，加上台灣好行和計程車。</td></tr>
+        <tr><td><b>🏠 住宿</b>（2 晚，4 人房）</td><td>7,200</td><td>7,200</td><td class="small"><span class="ok">已訂</span>飛鳥集行館，LINE 訂 7,200 元（2 晚）。</td></tr>
+        <tr><td><b>🛵 金門交通</b></td><td>3,800</td><td>8,000</td><td class="small">省錢版：民宿代租迪爵 2 台 × 3 天，過年加 1 成約 2,970 元；機場 ⇄ 民宿計程車 2 趟約 800 元（估計），加上油錢。舒適版：包車 1 天，加上台灣好行和計程車。</td></tr>
         <tr><td><b>🍜 餐費</b>（約 7 餐）</td><td>6,000</td><td>11,000</td><td class="small">初一 2 餐、初二 3 餐、初三 2 餐。每人每餐約 200～400 元。年夜飯在家吃，不用另外算。</td></tr>
         <tr><td><b>🚐 彰化 ⇄ 台中機場接送</b>（來回）</td><td>3,000</td><td>3,000</td><td class="small"><span class="ok">已預約</span>賓士 Vito 9 人座，來回 3,000 元。代購的 4 條菸另計。</td></tr>
         <tr><td><b>🎟 門票、雜支</b></td><td>1,000</td><td>3,000</td><td class="small">大部分景點和春節活動免費。另外預留一點計程車費。</td></tr>
-        <tr style="font-weight:800;font-size:1.1rem"><td>合計（不含伴手禮）</td><td>約 36,850</td><td>約 54,900</td><td class="small">平均每人約 9,200～13,700 元</td></tr>
+        <tr style="font-weight:800;font-size:1.1rem"><td>合計（不含伴手禮）</td><td>約 38,850</td><td>約 50,050</td><td class="small">平均每人約 9,700～12,500 元</td></tr>
       </tbody>
     </table>
   </div>
   <p class="small">伴手禮（貢糖、菜刀、高粱酒等）另外估，一般預留 2,000～5,000 元。</p>
-  <p class="small">💡 <b>最大的差別在交通和住宿</b>：機車和包車差大約 5,000 元，民宿和飯店差大約 6,000 元。如果不騎機車，又想省錢，可以選「台灣好行＋計程車」，交通費大約 4,000～5,500 元。</p>
+  <p class="small">💡 <b>最大的差別在金門交通</b>：機車和包車差大約 4,000 元。如果不騎機車，又想省錢，可以選「台灣好行＋計程車」，交通費大約 4,000～5,500 元。</p>
 
   <!-- ============ 台灣好行 ============ -->
   <h2 id="bus">🚌 台灣好行（金門）過年有沒有開？</h2>
@@ -747,7 +761,7 @@
   </div>
   </section>
   <section id="tab-arch" class="tabpane" hidden>
-  <div class="card small" style="margin-top:16px;background:#c9c2ff">📦 <b>封存區</b>：已經完成的部分（搶票、航班比較、航空公司評價）放在這裡，留著備查。</div>
+  <div class="card small" style="margin-top:16px;background:#c9c2ff">📦 <b>封存區</b>：已經完成的部分（搶票、航班比較、航空公司評價、住宿比較）放在這裡，留著備查。</div>
   <!-- ============ 關鍵時間 ============ -->
   <h2 id="key">⏰ 關鍵時間</h2>
 
@@ -965,6 +979,88 @@
     <li><b>比較在意準時</b>：去程搭 B78957（立榮 11:25），回程搭 B78962（立榮 16:05）或 B78960（立榮 18:20）。</li>
     <li>春節搶票時<b>能訂到哪一家就訂哪一家</b>。兩家的差別遠比不上「有沒有訂到」重要。</li>
   </ul>
+
+  <!-- ============ 住宿比較（封存） ============ -->
+  <h2 id="stay-arch">🏠 住宿比較（已決定：飛鳥集行館）</h2>
+
+  <h3>兩間候選比較</h3>
+  <p class="small muted">金城大部分民宿過年都訂滿了。價格和剩餘房間是 Booking 截圖當下的資料。</p>
+
+  <div class="vs">
+    <div class="h a">
+      <span class="left" style="background:var(--mint)">✅ 決定</span>
+      <div class="nm">飛鳥集行館</div>
+      <span class="ar">金寧鄉・金門大橋旁</span>
+      <div class="pr">7,200 <small>元／2 晚</small></div>
+      <div class="sub">LINE 訂價，每晚 3,600 元（Booking 9,603 元）</div>
+      <div class="sub" style="margin-top:6px">🌊 陽台海景・♨ 按摩池＋浴缸<br>🔑 自助入住・🚕 民宿可幫忙叫車</div>
+    </div>
+    <div class="h b">
+      <span class="left">剩 1 間</span>
+      <div class="nm">玩轉金門民宿 2 館<br><span style="font-size:.9rem">樂遊小鎮民宿</span></div>
+      <span class="ar">金城鎮・市區</span>
+      <div class="pr">7,000 <small>元／2 晚</small></div>
+      <div class="sub">LINE 訂價，每晚 3,500 元（Booking 7,400 元）</div>
+      <div class="sub" style="margin-top:6px">🚶 走路到老街・🛏 每人一張床</div>
+    </div>
+  </div>
+
+  <div class="tablewrap">
+    <table class="cmp">
+      <colgroup><col style="width:20%"><col style="width:40%"><col style="width:40%"></colgroup>
+      <thead><tr><th>項目</th><th>飛鳥集行館</th><th>玩轉金門 2 館</th></tr></thead>
+      <tbody>
+        <tr><td><b>地址</b></td><td>金寧鄉湖埔村湖下 380 之 8 號</td><td>金城鎮珠浦北路 1 號</td></tr>
+        <tr><td><b>LINE 價格</b>（2 晚）</td><td>7,200 元</td><td class="win">7,000 元</td></tr>
+        <tr><td><b>Booking 價格</b>（2 晚）</td><td>9,603 元</td><td class="win">7,400 元</td></tr>
+        <tr><td><b>入住方式</b></td><td>自助入住</td><td><span class="q">要問</span></td></tr>
+        <tr><td><b>叫車</b></td><td class="win">民宿可以幫忙叫車</td><td><span class="q">要問</span></td></tr>
+        <tr><td><b>到金城老街</b></td><td>約 5 公里，騎車約 10 分鐘</td><td class="win">走路就到</td></tr>
+        <tr><td><b>初一看煙火</b><br><span class="small muted">2026 年是 20:00～20:30</span></td><td class="win">金門大橋就在旁邊，騎車最近</td><td>騎車到大橋約 5 公里，再過橋</td></tr>
+        <tr><td><b>房間大小</b></td><td>50 m²</td><td>50 m²</td></tr>
+        <tr><td><b>樓層</b></td><td>3 樓</td><td><span class="q">要問</span></td></tr>
+        <tr><td><b>床</b></td><td>2 張單人床＋1 張加大雙人床</td><td class="win">2 張單人床＋2 張雙人床，每人都有自己的床</td></tr>
+        <tr><td><b>景觀</b></td><td class="win">陽台、海景</td><td>城市景觀</td></tr>
+        <tr><td><b>房內設備</b></td><td class="win">私人熱水按摩池、浴缸、迷你吧、冰箱、咖啡機</td><td>泡茶／咖啡用具</td></tr>
+        <tr><td><b>兩間都有</b></td><td colspan="2">空調、私人衛浴、平面電視、隔音設備、免費 WiFi</td></tr>
+        <tr><td><b>下雨或太冷不想騎車</b></td><td>吃飯、逛街都要搭計程車（民宿可以幫忙叫）</td><td class="win">走路就能吃飯、逛老街</td></tr>
+        <tr><td><b>早餐</b></td><td><span class="q">要問</span>截圖沒寫</td><td><span class="q">要問</span>截圖沒寫</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+
+  <h3>住哪一區比較好（不租汽車）</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>區域</th><th>推薦度</th><th>原因</th></tr></thead>
+      <tbody>
+        <tr style="background:var(--pick)"><td><b>金城</b>（市區、老街附近）</td><td>⭐⭐⭐ 最推薦</td><td>必吃老店（永春廣東粥、文記、三寶齋等）都在金城，<b>走路就到</b>。初一天后宮的嘉年華也在這裡（2026 年）。台灣好行 A、B、F、G 線從<b>金城車站</b>發車。離金門大橋最近，去小金門看煙火最方便。初三可以直接在這裡買伴手禮。</td></tr>
+        <tr><td><b>金湖</b>（山外、新市一帶）</td><td>⭐⭐ 可以</td><td>是第二大的市區，有店家可以吃飯。離<b>機場最近</b>。台灣好行 C、D、E 線從山外車站發車。缺點是吃早餐、逛金城和看煙火都要搭車。</td></tr>
+        <tr><td><b>金寧</b>（慈湖、下埔下一帶）</td><td>⭐ 有車再考慮</td><td>離金城和金門大橋不遠，風景好。但附近比較鄉下，<b>不租車的話</b>，吃飯和移動都要叫車。</td></tr>
+        <tr><td><b>烈嶼</b>（小金門）</td><td>⭐ 房間很好的話可以</td><td>每天出門都要過金門大橋，大約多花 2,000～2,500 元計程車費（見下方估算）。好處是初一的煙火就在烈嶼。</td></tr>
+        <tr><td><b>金沙</b>（北邊）</td><td>✗ 不推薦</td><td>離金城、機場和大部分活動都遠，不租車的話會花很多時間和計程車錢。</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card small">
+    <b>如果想住烈嶼（小金門）：計程車費估算</b>
+    <p><span class="ok">已核實</span>金門計程車費率（2024/1/1 起）：起跳 <b>100 元（1 公里）</b>，之後每 200 公尺加 5 元（等於每公里 25 元）。<b>春節期間（除夕前一天到年假結束）全天都照夜間費率，加收 2 成</b>。一台計程車可以坐 4 個人。</p>
+    <div class="tablewrap" style="margin:6px 0">
+      <table>
+        <thead><tr><th>從烈嶼北邊出發到</th><th>估計距離</th><th>估計車資（春節加 2 成後）</th></tr></thead>
+        <tbody>
+          <tr><td>金城（老街、金城車站）</td><td>約 12～14 公里</td><td><b>約 450～550 元</b></td></tr>
+          <tr><td>尚義機場</td><td>約 18～20 公里</td><td><b>約 650～750 元</b></td></tr>
+          <tr><td>金沙（沙美、山后）</td><td>約 28～32 公里</td><td><b>約 950～1,150 元</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><span class="q">不確定</span>距離是我從地圖估的，不是實際量測，塞車或等候也會加錢。<b>3 天的計程車費，大約比住金城多 2,000～2,500 元</b>（4 人合計）。</p>
+    <p><b>優點</b>：初一晚上的煙火就在烈嶼（2026 年在上林），看完很快就能回房間。<br>
+    <b>省錢方法</b>：15 路「金烈幹線」公車從金城車站開到九宮碼頭，尖峰時段約 30 分鐘一班、離峰約 1 小時一班，每趟 12 元。<span class="q">不確定</span>民宿離公車站多遠、春節班次會不會調整，都要先確認。也可以問民宿有沒有提供接送。</p>
+  </div>
+  <p class="small"><span class="q">不確定</span>以上是依地理位置和本頁查到的資料（店家地址、好行發車站）判斷的，車程都是估計。春節房間很搶手，<b>機票搶到後就馬上訂房</b>。訂房時可以順便問民宿：能不能幫忙載行李、能不能推薦計程車司機。</p>
 
   </section>
 </main>
